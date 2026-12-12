@@ -11,11 +11,12 @@
 
 struct NodeMusik {
     Musik musik;
-    NodeMusik* next;
+    NodeMusik* left;
+    NodeMusik* right;
 };
 
 struct ListMusik {
-    NodeMusik* first;
+    NodeMusik* root;
 };
 
 // mengembalikan ListMusik kosong
@@ -31,16 +32,16 @@ bool kosongMusik(const ListMusik& listMusik);
 Musik* cariMusik(const ListMusik& listMusik, const std::string& idMusikCari);
 
 // I.S.: listMusik mungkin kosong atau sudah berisi sejumlah musik. musikBaru adalah musik yang valid
-// F.S.: jika musik dengan ID yang sama sudah terdaftar, listMusik tidak berubah. Jika belum terdaftar, data musikBaru ditambahkan pada bagian akhir listMusik
+// F.S.: jika musik dengan ID yang sama sudah terdaftar, listMusik tidak berubah dan fungsi melempar pesan error. Jika belum terdaftar, data musikBaru ditambahkan sebagai daun pada posisi yang sesuai dengan urutan ID di dalam tree
 void tambahMusik(ListMusik& listMusik, const Musik& musikBaru);
 
 // I.S.: listMusik mungkin kosong atau sudah berisi sejumlah musik.
-// F.S.: jika musik ditemukan, seluruh relasinya pada list artis, album, genre, dan playlist ikut dihapus sebelum node musik dihapus.
+// F.S.: jika musik ditemukan, seluruh relasinya pada list artis, album, genre, dan playlist ikut dihapus sebelum node musik dihapus. Properti BST tetap terjaga, dan alamat data musik lain tidak berubah sehingga relasi musik lain tetap valid.
 // Jika musik tidak ditemukan, fungsi melempar pesan error dan seluruh list tetap tidak berubah.
 void hapusMusik(ListMusik& listMusik, ListArtis& listArtis, ListAlbum& listAlbum, ListGenre& listGenre, ListPlaylist& listPlaylist, const std::string& idMusikHapus);
 
 // I.S.: listMusik mungkin kosong atau sudah berisi sejumlah musik
-// F.S.: jika listMusik kosong, ditampilkan pesan bahwa belum ada musik yang terdaftar. Jika tidak kosong, seluruh data musik ditampilkan beserta artis, album, genre, dan playlist-nya. listMusik tidak mengalami perubahan
-void tampilkanSemuaMusik(const ListMusik& listMusik, const ListArtis& listArtis, const ListAlbum& ListAlbum, const ListGenre& ListGenre, const ListPlaylist& listPlaylist);
+// F.S.: jika listMusik kosong, ditampilkan pesan bahwa belum ada musik yang terdaftar. Jika tidak kosong, seluruh data musik ditampilkan terurut berdasarkan ID (penelusuran inorder) beserta artis, album, genre, dan playlist-nya. listMusik tidak mengalami perubahan
+void tampilkanSemuaMusik(const ListMusik& listMusik, const ListArtis& listArtis, const ListAlbum& listAlbum, const ListGenre& listGenre, const ListPlaylist& listPlaylist);
 
 #endif
