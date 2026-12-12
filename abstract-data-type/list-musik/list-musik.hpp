@@ -9,6 +9,7 @@
 #include "../list-genre/list-genre.hpp"
 #include "../list-playlist/list-playlist.hpp"
 
+// Binary Search Tree dengan ID musik sebagai kunci. ID yang lebih kecil (urutan leksikografis string) berada pada subtree kiri, ID yang lebih besar berada pada subtree kanan
 struct NodeMusik {
     Musik musik;
     NodeMusik* left;

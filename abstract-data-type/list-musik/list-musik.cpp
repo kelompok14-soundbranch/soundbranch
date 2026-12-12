@@ -3,7 +3,7 @@
 
 // I.S.: node adalah akar dari sebuah subtree musik (boleh nullptr)
 // F.S.: mengembalikan jumlah node pada subtree tersebut. Subtree tidak mengalami perubahan
-unsigned int hitungNodeMusik(const NodeMusik* node) {
+static unsigned int hitungNodeMusik(const NodeMusik* node) {
     if (node == nullptr) {
         return 0;
     }
@@ -13,7 +13,7 @@ unsigned int hitungNodeMusik(const NodeMusik* node) {
 
 // I.S.: node adalah akar dari sebuah subtree musik (boleh nullptr). nomor berisi nomor urut musik yang akan ditampilkan berikutnya
 // F.S.: seluruh musik pada subtree ditampilkan terurut berdasarkan ID (inorder). nomor bertambah sebanyak jumlah musik yang ditampilkan. Subtree tidak mengalami perubahan
-void tampilkanNodeMusik(NodeMusik* node, const ListArtis& listArtis, const ListAlbum& listAlbum, const ListGenre& listGenre, const ListPlaylist& listPlaylist, unsigned int& nomor) {
+static void tampilkanNodeMusik(NodeMusik* node, const ListArtis& listArtis, const ListAlbum& listAlbum, const ListGenre& listGenre, const ListPlaylist& listPlaylist, unsigned int& nomor) {
     if (node == nullptr) {
         return;
     }
@@ -124,13 +124,18 @@ void hapusMusik(ListMusik& listMusik, ListArtis& listArtis, ListAlbum& listAlbum
     hapusSemuaGenreMusik(listGenre, &current->musik);
     hapusSemuaPlaylistMusik(listPlaylist, &current->musik);
 
+    // node pengganti current pada posisinya di dalam tree
     NodeMusik* pengganti;
 
     if (current->left == nullptr) {
+        // tanpa anak atau hanya punya anak kanan
         pengganti = current->right;
     } else if (current->right == nullptr) {
+        // hanya punya anak kiri
         pengganti = current->left;
     } else {
+        // punya dua anak: suksesor inorder (ID terkecil pada subtree kanan) dipindahkan sebagai node, bukan disalin isinya,
+        // supaya alamat data musik pada relasi artis, album, genre, dan playlist tidak berubah
         NodeMusik* parentSuksesor = current;
         NodeMusik* suksesor = current->right;
 

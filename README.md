@@ -2,25 +2,37 @@
 
 SoundBranch adalah aplikasi manajemen musik dan playlist berbasis **C++17** yang berjalan di terminal. Aplikasi ini memungkinkan pengguna mengelola koleksi musik beserta artis, album, genre, dan playlist, lengkap dengan relasi antar-entitasnya.
 
+Project ini dibuat untuk memenuhi **Tugas Besar mata kuliah Struktur Data**.
+
 ## Fitur
 
-- **Kelola musik** — tambah, tampilkan, cari, ubah, dan hapus data musik.
+- **Kelola musik** — tambah, tampilkan, cari, ubah, dan hapus data musik. Data musik disimpan dalam **Binary Search Tree (BST)** berdasarkan ID.
 - **Kelola artis, album, genre, dan playlist** — CRUD lengkap untuk setiap entitas.
 - **Relasi musik** — hubungkan satu musik dengan banyak artis, album, genre, dan playlist (dan sebaliknya).
+- **Putar musik** — putar koleksi berdasarkan playlist, artis, album, atau genre, lalu navigasi ke musik sebelumnya/berikutnya.
 - **Penghapusan aman** — entitas yang masih memiliki relasi musik tidak dapat dihapus; menghapus musik otomatis membersihkan seluruh relasinya.
 - **Validasi input** — ID/judul wajib diisi, durasi dan tahun rilis harus berupa angka, serta data duplikat ditolak.
 
 ## Struktur Data yang Digunakan
 
-Seluruh koleksi disimpan sebagai **single linked list** tanpa library STL container.
+Project ini mengimplementasikan struktur data secara manual tanpa container STL.
 
-| ADT | Isi Node | Kunci Unik |
-| --- | --- | --- |
-| `ListMusik` | `Musik`, `next` | `id` |
-| `ListArtis` | `Artis`, `NodeRelasiMusik* firstMusik`, `next` | `id` |
-| `ListAlbum` | `Album`, `NodeRelasiMusik* firstMusik`, `next` | `id` |
-| `ListGenre` | `Genre`, `NodeRelasiMusik* firstMusik`, `next` | `nama` |
-| `ListPlaylist` | `Playlist`, `NodeRelasiMusik* firstMusik`, `next` | `judul` |
+| ADT | Struktur | Isi Node | Kunci Unik |
+| --- | --- | --- | --- |
+| `ListMusik` | Binary Search Tree | `Musik`, `left`, `right` | `id` |
+| `ListArtis` | Single linked list | `Artis`, `NodeRelasiMusik* firstMusik`, `next` | `id` |
+| `ListAlbum` | Single linked list | `Album`, `NodeRelasiMusik* firstMusik`, `next` | `id` |
+| `ListGenre` | Single linked list | `Genre`, `NodeRelasiMusik* firstMusik`, `next` | `nama` |
+| `ListPlaylist` | Single linked list | `Playlist`, `NodeRelasiMusik* firstMusik`, `next` | `judul` |
+| `ListPlayback` | Doubly linked list | `Musik*`, `prev`, `next` | — (sementara) |
+
+### BST pada ListMusik
+
+`ListMusik` menyimpan seluruh musik pada BST dengan `id` sebagai kunci (perbandingan leksikografis `std::string`): ID lebih kecil berada di subtree kiri dan ID lebih besar di subtree kanan. Penelusuran **inorder** dipakai saat menampilkan semua musik sehingga output otomatis terurut berdasarkan ID.
+
+Saat menghapus node dengan dua anak, program memindahkan **node suksesor inorder** (bukan menyalin isi `Musik`). Ini penting karena relasi artis/album/genre/playlist menyimpan `Musik*`, sehingga alamat data musik lain tidak berubah dan relasinya tetap valid.
+
+### Relasi Antar-Entitas
 
 Relasi musik disimpan sebagai linked list kedua di dalam setiap node artis/album/genre/playlist:
 
@@ -33,12 +45,28 @@ struct NodeRelasiMusik {
 
 Dengan demikian, relasi bersifat **many-to-many** dan hanya disimpan satu arah (dari artis/album/genre/playlist menuju musik). Untuk menampilkan relasi sebuah musik, program menelusuri keempat list dan mencari node yang memiliki pointer ke musik tersebut.
 
+### Playback
+
+Saat pengguna memutar musik, program membentuk `ListPlayback` sementara dari relasi musik milik playlist/artis/album/genre yang dipilih:
+
+```cpp
+struct NodePlayback {
+    Musik* musik;
+    NodePlayback* prev;
+    NodePlayback* next;
+};
+```
+
+Karena berupa doubly linked list, perpindahan ke musik sebelumnya dan berikutnya berjalan **O(1)**. List ini hanya berisi pointer ke data musik dan dihapus kembali setelah sesi pemutaran selesai; data musik aslinya tidak ikut terhapus.
+
 Operasi utama pada setiap ADT mengikuti pola yang sama: `buatListX`, `hitungTotalX`, `kosongX`, `cariX`, `tambahX`, `hapusX`, `tampilkanSemuaX`, serta `tambahXMusik`, `hapusXMusik`, `hapusSemuaXMusik`, dan `tampilkanSemuaXMusik` untuk relasinya.
 
 Kompleksitas operasi:
-- Pencarian: **O(n)**
-- Penambahan (cek duplikat + append di akhir): **O(n)**
-- Penghapusan: **O(n + m)**, dengan `m` jumlah relasi musik yang ikut dibersihkan
+- Pencarian musik pada BST: **O(h)**, rata-rata **O(log n)** dan terburuk **O(n)** karena BST tidak diseimbangkan otomatis (`h` = tinggi tree).
+- Penambahan dan penghapusan musik: **O(h)**, ditambah **O(m)** untuk membersihkan `m` relasi saat menghapus.
+- Menampilkan semua musik: **O(n)** (inorder).
+- Operasi pada linked list artis/album/genre/playlist: **O(n)** untuk pencarian dan penambahan.
+- Navigasi playback: **O(1)**.
 
 ## Struktur Project
 
@@ -49,11 +77,12 @@ soundbranch/
 ├── abstract-data-type/
 │   ├── __common__/
 │   │   └── node-relasi-musik.hpp
-│   ├── list-musik/              # ADT + implementasi ListMusik
-│   ├── list-artis/
+│   ├── list-musik/              # BST musik
+│   ├── list-artis/              # linked list + relasi musik
 │   ├── list-album/
 │   ├── list-genre/
-│   └── list-playlist/
+│   ├── list-playlist/
+│   └── list-playback/           # doubly linked list untuk pemutaran
 ├── entitas/                     # struct data: musik, artis, album, genre, playlist
 │   ├── musik/
 │   ├── artis/
@@ -65,7 +94,8 @@ soundbranch/
     ├── view-artis/
     ├── view-album/
     ├── view-genre/
-    └── view-playlist/
+    ├── view-playlist/
+    └── view-playback/
 ```
 
 Project memisahkan **entitas**, **abstract data type**, dan **view** agar setiap lapisan memiliki tanggung jawab yang jelas.
@@ -99,11 +129,12 @@ Saat program dijalankan, akan muncul menu utama:
 3. Kelola album
 4. Kelola genre
 5. Kelola playlist
+6. Putar Musik
 0. Keluar
 Pilih menu >
 ```
 
-Setiap submenu menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kecuali musik) tambah/hapus relasi musik. Tekan `0` untuk kembali ke menu utama.
+Submenu kelola menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kecuali musik) tambah/hapus relasi musik. Menu **Putar Musik** menyediakan pilihan memutar berdasarkan playlist, artis, album, atau genre, lalu tombol untuk memutar musik selanjutnya/sebelumnya. Tekan `0` untuk kembali ke menu utama.
 
 ### Alur penggunaan yang disarankan
 
@@ -112,7 +143,8 @@ Setiap submenu menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kec
 3. Tambahkan **musik**.
 4. Tambahkan **genre** dan **playlist**.
 5. Gunakan menu **Tambah relasi** untuk menghubungkan musik dengan artis, album, genre, atau playlist.
-6. Gunakan **Tampilkan semua musik** untuk melihat data musik beserta seluruh relasinya.
+6. Gunakan **Tampilkan semua musik** untuk melihat data musik terurut berdasarkan ID beserta seluruh relasinya.
+7. Gunakan **Putar Musik** untuk memutar koleksi berdasarkan playlist, artis, album, atau genre.
 
 ### Model Data
 
@@ -128,6 +160,7 @@ Setiap submenu menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kec
 
 - **Data hanya tersimpan di memori.** Seluruh data hilang ketika program ditutup; belum ada fitur simpan/muat ke file.
 - ID musik/artis/album, nama genre, dan judul playlist harus unik.
+- BST musik tidak diseimbangkan otomatis, sehingga performa terburuk dapat menjadi **O(n)** jika ID dimasukkan dalam urutan yang sudah terurut.
 - Artis, album, genre, atau playlist yang masih memiliki relasi musik tidak dapat dihapus. Hapus relasinya terlebih dahulu.
 - Menghapus artis tidak otomatis menghapus album yang mereferensikannya, jadi hapus album terkait lebih dulu.
 
