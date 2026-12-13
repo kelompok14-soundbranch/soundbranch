@@ -1,17 +1,20 @@
 #include <iostream>
 #include "list-playlist.hpp"
 
-ListPlaylist buatListPlaylist() {
+ListPlaylist buatListPlaylist()
+{
     ListPlaylist listPlaylist;
     listPlaylist.first = nullptr;
     return listPlaylist;
 }
 
-unsigned int hitungTotalPlaylist(const ListPlaylist& listPlaylist) {
+unsigned int hitungTotalPlaylist(const ListPlaylist &listPlaylist)
+{
     unsigned int total = 0;
 
-    NodePlaylist* current = listPlaylist.first;
-    while (current != nullptr) {
+    NodePlaylist *current = listPlaylist.first;
+    while (current != nullptr)
+    {
         total++;
         current = current->next;
     }
@@ -19,14 +22,18 @@ unsigned int hitungTotalPlaylist(const ListPlaylist& listPlaylist) {
     return total;
 }
 
-bool kosongPlaylist(const ListPlaylist& listPlaylist) {
+bool kosongPlaylist(const ListPlaylist &listPlaylist)
+{
     return listPlaylist.first == nullptr;
 }
 
-Playlist* cariPlaylist(const ListPlaylist& listPlaylist, const std::string& namaPlaylistCari) {
-    NodePlaylist* current = listPlaylist.first;
-    while (current != nullptr) {
-        if (current->playlist.judul == namaPlaylistCari) {
+Playlist *cariPlaylist(const ListPlaylist &listPlaylist, const std::string &namaPlaylistCari)
+{
+    NodePlaylist *current = listPlaylist.first;
+    while (current != nullptr)
+    {
+        if (current->playlist.judul == namaPlaylistCari)
+        {
             return &current->playlist;
         }
 
@@ -36,21 +43,27 @@ Playlist* cariPlaylist(const ListPlaylist& listPlaylist, const std::string& nama
     return nullptr;
 }
 
-void tambahPlaylist(ListPlaylist& listPlaylist, const Playlist& playlistBaru) {
-    if (cariPlaylist(listPlaylist, playlistBaru.judul) != nullptr) {
-        throw std::string("Sudah ada playlist lain dengan judul yang sama");
+void tambahPlaylist(ListPlaylist &listPlaylist, const Playlist &playlistBaru)
+{
+    if (cariPlaylist(listPlaylist, playlistBaru.judul) != nullptr)
+    {
+        throw std::string("Sudah ada playlist lain dengan judul yang sama.");
     }
 
-    NodePlaylist* nodePlaylistBaru = new NodePlaylist;
+    NodePlaylist *nodePlaylistBaru = new NodePlaylist;
     nodePlaylistBaru->playlist = playlistBaru;
     nodePlaylistBaru->firstMusik = nullptr;
     nodePlaylistBaru->next = nullptr;
-    
-    if (kosongPlaylist(listPlaylist)) {
+
+    if (kosongPlaylist(listPlaylist))
+    {
         listPlaylist.first = nodePlaylistBaru;
-    } else {
-        NodePlaylist* current = listPlaylist.first;
-        while (current->next != nullptr) {
+    }
+    else
+    {
+        NodePlaylist *current = listPlaylist.first;
+        while (current->next != nullptr)
+        {
             current = current->next;
         }
 
@@ -58,68 +71,86 @@ void tambahPlaylist(ListPlaylist& listPlaylist, const Playlist& playlistBaru) {
     }
 }
 
-void hapusPlaylist(ListPlaylist& listPlaylist, const std::string& namaPlaylistHapus) {
-    NodePlaylist* current = listPlaylist.first;
-    NodePlaylist* previous = nullptr;
-    while (current != nullptr && current->playlist.judul != namaPlaylistHapus) {
+void hapusPlaylist(ListPlaylist &listPlaylist, const std::string &namaPlaylistHapus)
+{
+    NodePlaylist *current = listPlaylist.first;
+    NodePlaylist *previous = nullptr;
+    while (current != nullptr && current->playlist.judul != namaPlaylistHapus)
+    {
         previous = current;
         current = current->next;
     }
 
-    if (current == nullptr) {
-        throw std::string("Playlist tidak ditemukan");
+    if (current == nullptr)
+    {
+        throw std::string("Playlist tidak ditemukan.");
     }
 
-    if (current->firstMusik != nullptr) {
-        throw std::string("Playlist tidak dapat dihapus karena masih memiliki relasi musik");
+    if (current->firstMusik != nullptr)
+    {
+        throw std::string("Playlist tidak dapat dihapus karena masih memiliki relasi musik.");
     }
 
-    if (previous == nullptr) {
+    if (previous == nullptr)
+    {
         listPlaylist.first = current->next;
-    } else {
+    }
+    else
+    {
         previous->next = current->next;
     }
 
     delete current;
 }
 
-void tampilkanSemuaPlaylist(const ListPlaylist& listPlaylist) {
-    if (kosongPlaylist(listPlaylist)) {
-        std::cout << "Belum ada playlist yang terdaftar" << std::endl;
+void tampilkanSemuaPlaylist(const ListPlaylist &listPlaylist)
+{
+    std::cout << std::endl;
+
+    if (kosongPlaylist(listPlaylist))
+    {
+        std::cout << "INFO: Belum ada playlist yang terdaftar." << std::endl;
         return;
     }
 
     unsigned int nomor = 1;
 
-    NodePlaylist* current = listPlaylist.first;
-    while (current != nullptr) {
-        std::cout << "----------------------------------" << std::endl;
+    NodePlaylist *current = listPlaylist.first;
+    while (current != nullptr)
+    {
+        if (nomor > 1)
+        {
+            std::cout << std::endl;
+        }
+
+        std::cout << "----------------------------" << std::endl;
         std::cout << "Playlist " << nomor << std::endl;
         tampilkanPlaylist(current->playlist);
         std::cout << std::endl;
         tampilkanSemuaPlaylistMusik(listPlaylist, current->playlist.judul);
-        std::cout << "----------------------------------" << std::endl;
 
         nomor++;
         current = current->next;
     }
 }
 
-
-
-unsigned int hitungTotalPlaylistMusik(const ListPlaylist& listPlaylist, const std::string& namaPlaylist) {
-    NodePlaylist* currentPlaylist = listPlaylist.first;
-    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist) {
+unsigned int hitungTotalPlaylistMusik(const ListPlaylist &listPlaylist, const std::string &namaPlaylist)
+{
+    NodePlaylist *currentPlaylist = listPlaylist.first;
+    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist)
+    {
         currentPlaylist = currentPlaylist->next;
     }
 
-    if (currentPlaylist == nullptr) {
+    if (currentPlaylist == nullptr)
+    {
         return 0;
     }
 
     unsigned int total = 0;
-    NodeRelasiMusik* currentRelasi = currentPlaylist->firstMusik;
-    while (currentRelasi != nullptr) {
+    NodeRelasiMusik *currentRelasi = currentPlaylist->firstMusik;
+    while (currentRelasi != nullptr)
+    {
         total++;
         currentRelasi = currentRelasi->next;
     }
@@ -127,47 +158,57 @@ unsigned int hitungTotalPlaylistMusik(const ListPlaylist& listPlaylist, const st
     return total;
 }
 
-bool kosongPlaylistMusik(const ListPlaylist& listPlaylist, const std::string& namaPlaylist) {
-    NodePlaylist* current = listPlaylist.first;
-    while (current != nullptr && current->playlist.judul != namaPlaylist) {
+bool kosongPlaylistMusik(const ListPlaylist &listPlaylist, const std::string &namaPlaylist)
+{
+    NodePlaylist *current = listPlaylist.first;
+    while (current != nullptr && current->playlist.judul != namaPlaylist)
+    {
         current = current->next;
     }
 
-    if (current == nullptr) {
+    if (current == nullptr)
+    {
         return true;
     }
 
     return current->firstMusik == nullptr;
 }
 
-ListPlaylist cariSemuaPlaylistMusik(const ListPlaylist& listPlaylist, Musik* const musik) {
+ListPlaylist cariSemuaPlaylistMusik(const ListPlaylist &listPlaylist, Musik *const musik)
+{
     ListPlaylist hasil = buatListPlaylist();
 
-    NodePlaylist* currentPlaylist = listPlaylist.first;
-    while (currentPlaylist != nullptr) {
-        NodeRelasiMusik* currentRelasi = currentPlaylist->firstMusik;
-        while (currentRelasi != nullptr) {
-            if (currentRelasi->musik == musik) {
-                Playlist playlistBaru;
-                playlistBaru.judul = currentPlaylist->playlist.judul;
+    NodePlaylist *currentPlaylist = listPlaylist.first;
+    while (currentPlaylist != nullptr)
+    {
+        NodeRelasiMusik *currentRelasi = currentPlaylist->firstMusik;
+        while (currentRelasi != nullptr)
+        {
+            if (currentRelasi->musik == musik)
+            {
+                Playlist playlistBaru = currentPlaylist->playlist;
 
-                NodePlaylist* nodePlaylistBaru = new NodePlaylist;
+                NodePlaylist *nodePlaylistBaru = new NodePlaylist;
                 nodePlaylistBaru->playlist = playlistBaru;
                 nodePlaylistBaru->firstMusik = nullptr;
                 nodePlaylistBaru->next = nullptr;
 
-                if (kosongPlaylist(hasil)) {
+                if (kosongPlaylist(hasil))
+                {
                     hasil.first = nodePlaylistBaru;
-                } else {
-                    NodePlaylist* current = hasil.first;
-                    while (current->next != nullptr) {
+                }
+                else
+                {
+                    NodePlaylist *current = hasil.first;
+                    while (current->next != nullptr)
+                    {
                         current = current->next;
                     }
 
                     current->next = nodePlaylistBaru;
                 }
 
-                NodeRelasiMusik* nodeRelasiBaru = new NodeRelasiMusik;
+                NodeRelasiMusik *nodeRelasiBaru = new NodeRelasiMusik;
                 nodeRelasiBaru->musik = musik;
                 nodeRelasiBaru->next = nullptr;
 
@@ -185,92 +226,118 @@ ListPlaylist cariSemuaPlaylistMusik(const ListPlaylist& listPlaylist, Musik* con
     return hasil;
 }
 
-void tambahPlaylistMusik(ListPlaylist& listPlaylist, const std::string& namaPlaylist, Musik* const musik) {
-    NodePlaylist* currentPlaylist = listPlaylist.first;
-    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist) {
+void tambahPlaylistMusik(ListPlaylist &listPlaylist, const std::string &namaPlaylist, Musik *const musik)
+{
+    NodePlaylist *currentPlaylist = listPlaylist.first;
+    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist)
+    {
         currentPlaylist = currentPlaylist->next;
     }
 
-    if (currentPlaylist == nullptr) {
-        throw std::string("Playlist tidak ditemukan");
+    if (currentPlaylist == nullptr)
+    {
+        throw std::string("Playlist tidak ditemukan.");
     }
 
-    NodeRelasiMusik* currentRelasi = currentPlaylist->firstMusik;
-    while (currentRelasi != nullptr) {
-        if (currentRelasi->musik == musik) {
-            throw std::string("Musik sudah terdaftar pada playlist tersebut sebelumnya");
+    NodeRelasiMusik *currentRelasi = currentPlaylist->firstMusik;
+    while (currentRelasi != nullptr)
+    {
+        if (currentRelasi->musik == musik)
+        {
+            throw std::string("Musik sudah terdaftar pada playlist tersebut sebelumnya.");
         }
 
         currentRelasi = currentRelasi->next;
     }
 
-    NodeRelasiMusik* nodeRelasiBaru = new NodeRelasiMusik;
+    NodeRelasiMusik *nodeRelasiBaru = new NodeRelasiMusik;
     nodeRelasiBaru->musik = musik;
     nodeRelasiBaru->next = nullptr;
 
-    if (currentPlaylist->firstMusik == nullptr) {
+    if (currentPlaylist->firstMusik == nullptr)
+    {
         currentPlaylist->firstMusik = nodeRelasiBaru;
-    } else {
+    }
+    else
+    {
         currentRelasi = currentPlaylist->firstMusik;
-    
-        while (currentRelasi->next != nullptr) {
+
+        while (currentRelasi->next != nullptr)
+        {
             currentRelasi = currentRelasi->next;
         }
-    
+
         currentRelasi->next = nodeRelasiBaru;
     }
 }
 
-void hapusPlaylistMusik(ListPlaylist& listPlaylist, const std::string& namaPlaylist, Musik* const musik) {    
-    NodePlaylist* currentPlaylist = listPlaylist.first;
-    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist) {
+void hapusPlaylistMusik(ListPlaylist &listPlaylist, const std::string &namaPlaylist, Musik *const musik)
+{
+    NodePlaylist *currentPlaylist = listPlaylist.first;
+    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist)
+    {
         currentPlaylist = currentPlaylist->next;
     }
-    
-    if (currentPlaylist == nullptr) {
-        throw std::string("Playlist tidak ditemukan");
+
+    if (currentPlaylist == nullptr)
+    {
+        throw std::string("Playlist tidak ditemukan.");
     }
-    
-    NodeRelasiMusik* currentRelasi = currentPlaylist->firstMusik;
-    NodeRelasiMusik* previousRelasi = nullptr;
-    while (currentRelasi != nullptr && currentRelasi->musik != musik) {
+
+    NodeRelasiMusik *currentRelasi = currentPlaylist->firstMusik;
+    NodeRelasiMusik *previousRelasi = nullptr;
+    while (currentRelasi != nullptr && currentRelasi->musik != musik)
+    {
         previousRelasi = currentRelasi;
         currentRelasi = currentRelasi->next;
     }
-    
-    if (currentRelasi == nullptr) {
-        throw std::string("Musik tidak terdaftar pada playlist tersebut");
+
+    if (currentRelasi == nullptr)
+    {
+        throw std::string("Musik tidak terdaftar pada playlist tersebut.");
     }
-    
-    if (previousRelasi == nullptr) {
+
+    if (previousRelasi == nullptr)
+    {
         currentPlaylist->firstMusik = currentRelasi->next;
-    } else {
+    }
+    else
+    {
         previousRelasi->next = currentRelasi->next;
     }
-    
+
     delete currentRelasi;
 }
 
-void hapusSemuaPlaylistMusik(ListPlaylist& listPlaylist, Musik* const musik) {
-    NodePlaylist* currentPlaylist = listPlaylist.first;
+void hapusSemuaPlaylistMusik(ListPlaylist &listPlaylist, Musik *const musik)
+{
+    NodePlaylist *currentPlaylist = listPlaylist.first;
 
-    while (currentPlaylist != nullptr) {
-        NodeRelasiMusik* currentRelasi = currentPlaylist->firstMusik;
-        NodeRelasiMusik* previousRelasi = nullptr;
+    while (currentPlaylist != nullptr)
+    {
+        NodeRelasiMusik *currentRelasi = currentPlaylist->firstMusik;
+        NodeRelasiMusik *previousRelasi = nullptr;
 
-        while (currentRelasi != nullptr) {
-            if (currentRelasi->musik == musik) {
-                NodeRelasiMusik* hapus = currentRelasi;
+        while (currentRelasi != nullptr)
+        {
+            if (currentRelasi->musik == musik)
+            {
+                NodeRelasiMusik *hapus = currentRelasi;
 
-                if (previousRelasi == nullptr) {
+                if (previousRelasi == nullptr)
+                {
                     currentPlaylist->firstMusik = currentRelasi->next;
-                } else {
+                }
+                else
+                {
                     previousRelasi->next = currentRelasi->next;
                 }
 
                 currentRelasi = currentRelasi->next;
                 delete hapus;
-            } else {
+            }
+            else
+            {
                 previousRelasi = currentRelasi;
                 currentRelasi = currentRelasi->next;
             }
@@ -280,32 +347,42 @@ void hapusSemuaPlaylistMusik(ListPlaylist& listPlaylist, Musik* const musik) {
     }
 }
 
-void tampilkanSemuaPlaylistMusik(const ListPlaylist& listPlaylist, const std::string& namaPlaylist) {
-    NodePlaylist* currentPlaylist = listPlaylist.first;
-    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist) {
+void tampilkanSemuaPlaylistMusik(const ListPlaylist &listPlaylist, const std::string &namaPlaylist)
+{
+    NodePlaylist *currentPlaylist = listPlaylist.first;
+    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist)
+    {
         currentPlaylist = currentPlaylist->next;
     }
 
-    if (currentPlaylist == nullptr) {
-        std::cout << "Playlist tidak ditemukan" << std::endl;
+    if (currentPlaylist == nullptr)
+    {
+        std::cerr << "ERROR: Playlist tidak ditemukan." << std::endl;
         return;
     }
 
-    if (currentPlaylist->firstMusik == nullptr) {
-        std::cout << "Playlist belum memiliki musik" << std::endl;
+    if (currentPlaylist->firstMusik == nullptr)
+    {
+        std::cout << "INFO: Playlist belum memiliki musik." << std::endl;
         return;
     }
-    
+
     std::cout << "DAFTAR MUSIK" << std::endl;
 
     unsigned int nomor = 1;
-    NodeRelasiMusik* currentRelasi = currentPlaylist->firstMusik;
-    while (currentRelasi != nullptr) {
-        if (currentRelasi->musik != nullptr) {
-            std::cout << "----------" << std::endl;
+    NodeRelasiMusik *currentRelasi = currentPlaylist->firstMusik;
+    while (currentRelasi != nullptr)
+    {
+        if (currentRelasi->musik != nullptr)
+        {
+            if (nomor > 1)
+            {
+                std::cout << std::endl;
+            }
+
+            std::cout << "----------------------------" << std::endl;
             std::cout << "Relasi playlist musik " << nomor << std::endl;
             tampilkanMusik(*currentRelasi->musik);
-            std::cout << "----------" << std::endl;
 
             nomor++;
         }

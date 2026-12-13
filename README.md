@@ -121,20 +121,26 @@ Pada Windows, executable berada di `build\program.exe` (atau sesuai generator ya
 Saat program dijalankan, akan muncul menu utama:
 
 ```
-====================================
-           SOUNDBRANCH
-====================================
+============================
+        SOUNDBRANCH
+============================
+
+
+======== MENU UTAMA ========
+
 1. Kelola musik
 2. Kelola artis
 3. Kelola album
 4. Kelola genre
 5. Kelola playlist
-6. Putar Musik
+6. Putar musik
 0. Keluar
-Pilih menu >
+
+? Pilih menu
+>
 ```
 
-Submenu kelola menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kecuali musik) tambah/hapus relasi musik. Menu **Putar Musik** menyediakan pilihan memutar berdasarkan playlist, artis, album, atau genre, lalu tombol untuk memutar musik selanjutnya/sebelumnya. Tekan `0` untuk kembali ke menu utama.
+Submenu kelola menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kecuali musik) tambah/hapus relasi musik. Menu **Putar musik** menyediakan pilihan memutar berdasarkan playlist, artis, album, atau genre, lalu opsi memutar musik selanjutnya/sebelumnya. Data musik ditampilkan dengan durasi dalam format `menit detik`.
 
 ### Alur penggunaan yang disarankan
 
@@ -144,7 +150,7 @@ Submenu kelola menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kec
 4. Tambahkan **genre** dan **playlist**.
 5. Gunakan menu **Tambah relasi** untuk menghubungkan musik dengan artis, album, genre, atau playlist.
 6. Gunakan **Tampilkan semua musik** untuk melihat data musik terurut berdasarkan ID beserta seluruh relasinya.
-7. Gunakan **Putar Musik** untuk memutar koleksi berdasarkan playlist, artis, album, atau genre.
+7. Gunakan **Putar musik** untuk memutar koleksi berdasarkan playlist, artis, album, atau genre.
 
 ### Model Data
 

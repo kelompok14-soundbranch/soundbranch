@@ -2,5 +2,5 @@
 #include "genre.hpp"
 
 void tampilkanGenre(const Genre& genre) {
-    std::cout << "Nama genre: " << genre.nama << std::endl;
+    std::cout << "\nNama genre : " << genre.nama << std::endl;
 }

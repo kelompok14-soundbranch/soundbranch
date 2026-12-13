@@ -7,8 +7,8 @@ void viewMenuKelolaGenre(ListGenre& listGenre, const ListMusik& listMusik) {
     std::string pilihan;
 
     while (true) {
-        std::cout << "========== KELOLA GENRE ==========" << std::endl;
-        std::cout << "1. Tambah genre" << std::endl;
+        std::cout << "\n======= KELOLA GENRE =======" << std::endl;
+        std::cout << "\n1. Tambah genre" << std::endl;
         std::cout << "2. Tampilkan semua genre" << std::endl;
         std::cout << "3. Cari genre" << std::endl;
         std::cout << "4. Update genre" << std::endl;
@@ -16,7 +16,7 @@ void viewMenuKelolaGenre(ListGenre& listGenre, const ListMusik& listMusik) {
         std::cout << "6. Tambah relasi genre musik" << std::endl;
         std::cout << "7. Hapus relasi genre musik" << std::endl;
         std::cout << "0. Kembali" << std::endl;
-        std::cout << "Pilih menu > ";
+        std::cout << "\n? Pilih menu\n> ";
 
         std::getline(std::cin, pilihan);
 
@@ -39,9 +39,9 @@ void viewMenuKelolaGenre(ListGenre& listGenre, const ListMusik& listMusik) {
         } else if (pilihan == "6") {
             viewTambahRelasiGenreMusik(listGenre, listMusik);
         } else if (pilihan == "7") {
-            viewHapusRelasiGenreMusik(listGenre, listMusik);   
+            viewHapusRelasiGenreMusik(listGenre, listMusik);
         } else {
-            std::cerr << "Pilihan tidak valid" << std::endl;
+            std::cerr << "\nERROR: Pilihan tidak valid." << std::endl;
         }
 
         std::cout << std::endl;
@@ -49,38 +49,38 @@ void viewMenuKelolaGenre(ListGenre& listGenre, const ListMusik& listMusik) {
 }
 
 void viewTambahGenre(ListGenre& listGenre) {
-    std::cout << "========== TAMBAH GENRE ==========" << std::endl;
+    std::cout << "\n======= TAMBAH GENRE =======" << std::endl;
 
     Genre genreBaru;
 
-    std::cout << "Nama genre > ";
+    std::cout << "\n? Nama genre\n> ";
     std::getline(std::cin, genreBaru.nama);
 
     if (genreBaru.nama.empty()) {
-        std::cerr << "Gagal menambah genre: Nama genre tidak boleh kosong" << std::endl;
+        std::cerr << "\n\nERROR: Nama genre tidak boleh kosong." << std::endl;
         return;
     }
 
     try {
         tambahGenre(listGenre, genreBaru);
-        std::cout << "Genre berhasil ditambahkan" << std::endl;
+        std::cout << "\n\nINFO: Genre berhasil ditambahkan." << std::endl;
     } catch (const std::string& pesanError) {
-        std::cerr << "Gagal menambah genre: " << pesanError << std::endl;
+        std::cerr << "\n\nERROR: " << pesanError << std::endl;
     }
 }
 
 void viewTampilkanSemuaGenre(const ListGenre& listGenre) {
-    std::cout << "========== TAMPILKAN SEMUA GENRE ==========" << std::endl;
+    std::cout << "\n== TAMPILKAN SEMUA GENRE ===" << std::endl;
 
     tampilkanSemuaGenre(listGenre);
 }
 
 void viewCariGenre(const ListGenre& listGenre) {
-    std::cout << "========== CARI GENRE ==========" << std::endl;
+    std::cout << "\n======== CARI GENRE ========" << std::endl;
 
     std::string namaGenreCari;
 
-    std::cout << "Nama genre yang ingin dicari > ";
+    std::cout << "\n? Nama genre yang ingin dicari\n> ";
     std::getline(std::cin, namaGenreCari);
 
     std::cout << std::endl;
@@ -88,19 +88,19 @@ void viewCariGenre(const ListGenre& listGenre) {
     Genre* genreDitemukan = cariGenre(listGenre, namaGenreCari);
 
     if (genreDitemukan == nullptr) {
-        std::cerr << "Genre tidak ditemukan" << std::endl;
+        std::cerr << "\nERROR: Genre tidak ditemukan." << std::endl;
     } else {
-        std::cout << "Genre berhasil ditemukan" << std::endl;
+        std::cout << "\nINFO: Genre berhasil ditemukan." << std::endl;
         tampilkanGenre(*genreDitemukan);
     }
 }
 
 void viewUpdateGenre(ListGenre& listGenre) {
-    std::cout << "========== UPDATE GENRE ==========" << std::endl;
+    std::cout << "\n======= UPDATE GENRE =======" << std::endl;
 
     std::string namaGenreUpdate;
 
-    std::cout << "Nama genre yang ingin diupdate > ";
+    std::cout << "\n? Nama genre yang ingin diupdate\n> ";
     std::getline(std::cin, namaGenreUpdate);
 
     std::cout << std::endl;
@@ -108,104 +108,103 @@ void viewUpdateGenre(ListGenre& listGenre) {
     Genre* genreDitemukan = cariGenre(listGenre, namaGenreUpdate);
 
     if (genreDitemukan == nullptr) {
-        std::cerr << "Gagal mengupdate genre: Genre tidak ditemukan" << std::endl;
+        std::cerr << "\nERROR: Genre tidak ditemukan." << std::endl;
         return;
     }
 
-    std::cout << "Genre ditemukan" << std::endl;
+    std::cout << "\nINFO: Genre ditemukan." << std::endl;
     tampilkanGenre(*genreDitemukan);
-    std::cout << std::endl;
 
     Genre genreBaru;
 
-    std::cout << "Nama genre baru > ";
+    std::cout << "\n? Nama genre baru\n> ";
     std::getline(std::cin, genreBaru.nama);
 
     if (genreBaru.nama.empty()) {
-        std::cerr << "Gagal mengupdate genre: Nama genre tidak boleh kosong" << std::endl;
+        std::cerr << "\n\nERROR: Nama genre tidak boleh kosong." << std::endl;
         return;
     }
 
     Genre* genreLain = cariGenre(listGenre, genreBaru.nama);
 
     if (genreLain != nullptr && genreLain != genreDitemukan) {
-        std::cerr << "Gagal mengupdate genre: Genre dengan nama tersebut sudah ada" << std::endl;
+        std::cerr << "\n\nERROR: Genre dengan nama tersebut sudah ada." << std::endl;
         return;
     }
 
     *genreDitemukan = genreBaru;
 
-    std::cout << "Genre berhasil diupdate" << std::endl;
+    std::cout << "\n\nINFO: Genre berhasil diupdate." << std::endl;
 }
 
 void viewHapusGenre(ListGenre& listGenre) {
-    std::cout << "========== HAPUS GENRE ==========" << std::endl;
+    std::cout << "\n======= HAPUS GENRE ========" << std::endl;
 
     std::string namaGenreHapus;
 
-    std::cout << "Nama genre yang ingin dihapus > ";
+    std::cout << "\n? Nama genre yang ingin dihapus\n> ";
     std::getline(std::cin, namaGenreHapus);
 
     std::cout << std::endl;
 
     try {
         hapusGenre(listGenre, namaGenreHapus);
-        std::cout << "Genre berhasil dihapus" << std::endl;
+        std::cout << "\nINFO: Genre berhasil dihapus." << std::endl;
     } catch (const std::string& pesanError) {
-        std::cerr << "Gagal menghapus genre: " << pesanError << std::endl;
+        std::cerr << "\nERROR: " << pesanError << std::endl;
     }
 }
 
 void viewTambahRelasiGenreMusik(ListGenre& listGenre, const ListMusik& listMusik) {
-    std::cout << "========== TAMBAH RELASI GENRE MUSIK ==========" << std::endl;
+    std::cout << "\n=== TAMBAH RELASI GENRE ====" << std::endl;
 
     std::string namaGenreTambah;
     std::string idMusikTambah;
 
-    std::cout << "Nama genre yang ingin ditambahkan > ";
+    std::cout << "\n? Nama genre\n> ";
     std::getline(std::cin, namaGenreTambah);
 
-    std::cout << "ID musik yang ingin ditambahkan > ";
+    std::cout << "\n? ID musik\n> ";
     std::getline(std::cin, idMusikTambah);
 
     Musik* musikDitemukan = cariMusik(listMusik, idMusikTambah);
 
     if (musikDitemukan == nullptr) {
-        std::cerr << "Gagal menambah relasi genre musik: Musik tidak ditemukan" << std::endl;
+        std::cerr << "\n\nERROR: Musik tidak ditemukan." << std::endl;
         return;
     }
 
     try {
         tambahGenreMusik(listGenre, namaGenreTambah, musikDitemukan);
-        std::cout << "Relasi genre musik berhasil ditambah" << std::endl;
+        std::cout << "\n\nINFO: Relasi genre musik berhasil ditambahkan." << std::endl;
     } catch (const std::string& pesanError) {
-        std::cerr << "Gagal menambah relasi genre musik: " << pesanError << std::endl;
+        std::cerr << "\n\nERROR: " << pesanError << std::endl;
     }
 }
 
 void viewHapusRelasiGenreMusik(ListGenre& listGenre, const ListMusik& listMusik) {
-    std::cout << "========== HAPUS RELASI GENRE MUSIK ==========" << std::endl;
+    std::cout << "\n==== HAPUS RELASI GENRE ====" << std::endl;
 
     std::string namaGenreHapus;
     std::string idMusikHapus;
 
-    std::cout << "Nama genre yang ingin dihapus > ";
+    std::cout << "\n? Nama genre\n> ";
     std::getline(std::cin, namaGenreHapus);
 
-    std::cout << "ID musik yang ingin dihapus > ";
+    std::cout << "\n? ID musik\n> ";
     std::getline(std::cin, idMusikHapus);
 
     Musik* musikDitemukan = cariMusik(listMusik, idMusikHapus);
 
     if (musikDitemukan == nullptr) {
-        std::cerr << "Gagal menghapus relasi genre musik: Musik tidak ditemukan" << std::endl;
+        std::cerr << "\n\nERROR: Musik tidak ditemukan." << std::endl;
         return;
     }
 
     try {
         hapusGenreMusik(listGenre, namaGenreHapus, musikDitemukan);
-        std::cout << "Relasi genre musik berhasil dihapus" << std::endl;
+        std::cout << "\n\nINFO: Relasi genre musik berhasil dihapus." << std::endl;
     } catch (const std::string& pesanError) {
-        std::cerr << "Gagal menghapus relasi genre musik: " << pesanError << std::endl;
+        std::cerr << "\n\nERROR: " << pesanError << std::endl;
     }
 }

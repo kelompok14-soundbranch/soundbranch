@@ -7,13 +7,13 @@ void viewMenuPutarMusik(const ListArtis& listArtis, const ListAlbum& listAlbum, 
     std::string pilihan;
 
     while (true) {
-        std::cout << "========== PUTAR MUSIK ==========" << std::endl;
-        std::cout << "1. Putar berdasarkan playlist" << std::endl;
+        std::cout << "\n======= PUTAR MUSIK ========" << std::endl;
+        std::cout << "\n1. Putar berdasarkan playlist" << std::endl;
         std::cout << "2. Putar berdasarkan artis" << std::endl;
         std::cout << "3. Putar berdasarkan album" << std::endl;
         std::cout << "4. Putar berdasarkan genre" << std::endl;
         std::cout << "0. Kembali" << std::endl;
-        std::cout << "Pilih menu > ";
+        std::cout << "\n? Pilih menu\n> ";
 
         std::getline(std::cin, pilihan);
 
@@ -32,7 +32,7 @@ void viewMenuPutarMusik(const ListArtis& listArtis, const ListAlbum& listAlbum, 
         } else if (pilihan == "4") {
             viewPutarGenre(listArtis, listAlbum, listGenre, listPlaylist);
         } else {
-            std::cerr << "Pilihan tidak valid" << std::endl;
+            std::cerr << "\nERROR: Pilihan tidak valid." << std::endl;
         }
 
         std::cout << std::endl;
@@ -40,24 +40,24 @@ void viewMenuPutarMusik(const ListArtis& listArtis, const ListAlbum& listAlbum, 
 }
 
 void viewPutarPlaylist(const ListArtis& listArtis, const ListAlbum& listAlbum, const ListGenre& listGenre, const ListPlaylist& listPlaylist) {
-    std::cout << "========== PUTAR BERDASARKAN PLAYLIST ==========" << std::endl;
+    std::cout << "\n====== PUTAR PLAYLIST ======" << std::endl;
 
     std::string judulPlaylistPutar;
 
-    std::cout << "Judul playlist yang ingin diputar > ";
+    std::cout << "\n? Judul playlist yang ingin diputar\n> ";
     std::getline(std::cin, judulPlaylistPutar);
 
     std::cout << std::endl;
 
     if (cariPlaylist(listPlaylist, judulPlaylistPutar) == nullptr) {
-        std::cerr << "Playlist tidak ditemukan" << std::endl;
+        std::cerr << "\nERROR: Playlist tidak ditemukan." << std::endl;
         return;
     }
 
     ListPlayback listPlayback = buatPlaybackPlaylist(listPlaylist, judulPlaylistPutar);
 
     if (kosongPlayback(listPlayback)) {
-        std::cerr << "Playlist belum memiliki musik" << std::endl;
+        std::cout << "\nINFO: Playlist belum memiliki musik." << std::endl;
         return;
     }
 
@@ -66,24 +66,24 @@ void viewPutarPlaylist(const ListArtis& listArtis, const ListAlbum& listAlbum, c
 }
 
 void viewPutarArtis(const ListArtis& listArtis, const ListAlbum& listAlbum, const ListGenre& listGenre, const ListPlaylist& listPlaylist) {
-    std::cout << "========== PUTAR BERDASARKAN ARTIS ==========" << std::endl;
+    std::cout << "\n======= PUTAR ARTIS ========" << std::endl;
 
     std::string idArtisPutar;
 
-    std::cout << "ID artis yang ingin diputar > ";
+    std::cout << "\n? ID artis yang ingin diputar\n> ";
     std::getline(std::cin, idArtisPutar);
 
     std::cout << std::endl;
 
     if (cariArtis(listArtis, idArtisPutar) == nullptr) {
-        std::cerr << "Artis tidak ditemukan" << std::endl;
+        std::cerr << "\nERROR: Artis tidak ditemukan." << std::endl;
         return;
     }
 
     ListPlayback listPlayback = buatPlaybackArtis(listArtis, idArtisPutar);
 
     if (kosongPlayback(listPlayback)) {
-        std::cerr << "Artis belum memiliki musik" << std::endl;
+        std::cout << "\nINFO: Artis belum memiliki musik." << std::endl;
         return;
     }
 
@@ -92,24 +92,24 @@ void viewPutarArtis(const ListArtis& listArtis, const ListAlbum& listAlbum, cons
 }
 
 void viewPutarAlbum(const ListArtis& listArtis, const ListAlbum& listAlbum, const ListGenre& listGenre, const ListPlaylist& listPlaylist) {
-    std::cout << "========== PUTAR BERDASARKAN ALBUM ==========" << std::endl;
+    std::cout << "\n======= PUTAR ALBUM ========" << std::endl;
 
     std::string idAlbumPutar;
 
-    std::cout << "ID album yang ingin diputar > ";
+    std::cout << "\n? ID album yang ingin diputar\n> ";
     std::getline(std::cin, idAlbumPutar);
 
     std::cout << std::endl;
 
     if (cariAlbum(listAlbum, idAlbumPutar) == nullptr) {
-        std::cerr << "Album tidak ditemukan" << std::endl;
+        std::cerr << "\nERROR: Album tidak ditemukan." << std::endl;
         return;
     }
 
     ListPlayback listPlayback = buatPlaybackAlbum(listAlbum, idAlbumPutar);
 
     if (kosongPlayback(listPlayback)) {
-        std::cerr << "Album belum memiliki musik" << std::endl;
+        std::cout << "\nINFO: Album belum memiliki musik." << std::endl;
         return;
     }
 
@@ -118,24 +118,24 @@ void viewPutarAlbum(const ListArtis& listArtis, const ListAlbum& listAlbum, cons
 }
 
 void viewPutarGenre(const ListArtis& listArtis, const ListAlbum& listAlbum, const ListGenre& listGenre, const ListPlaylist& listPlaylist) {
-    std::cout << "========== PUTAR BERDASARKAN GENRE ==========" << std::endl;
+    std::cout << "\n======= PUTAR GENRE ========" << std::endl;
 
     std::string namaGenrePutar;
 
-    std::cout << "Nama genre yang ingin diputar > ";
+    std::cout << "\n? Nama genre yang ingin diputar\n> ";
     std::getline(std::cin, namaGenrePutar);
 
     std::cout << std::endl;
 
     if (cariGenre(listGenre, namaGenrePutar) == nullptr) {
-        std::cerr << "Genre tidak ditemukan" << std::endl;
+        std::cerr << "\nERROR: Genre tidak ditemukan." << std::endl;
         return;
     }
 
     ListPlayback listPlayback = buatPlaybackGenre(listGenre, namaGenrePutar);
 
     if (kosongPlayback(listPlayback)) {
-        std::cerr << "Genre belum memiliki musik" << std::endl;
+        std::cout << "\nINFO: Genre belum memiliki musik." << std::endl;
         return;
     }
 
@@ -150,11 +150,10 @@ void viewPutarPlayback(const ListPlayback& listPlayback, const ListArtis& listAr
     viewTampilkanMusikDiputar(sedangDiputar->musik, listArtis, listAlbum, listGenre, listPlaylist);
 
     while (true) {
-        std::cout << std::endl;
-        std::cout << "1. Putar musik selanjutnya" << std::endl;
+        std::cout << "\n1. Putar musik selanjutnya" << std::endl;
         std::cout << "2. Putar musik sebelumnya" << std::endl;
         std::cout << "0. Berhenti" << std::endl;
-        std::cout << "Pilih menu > ";
+        std::cout << "\n? Pilih menu\n> ";
 
         std::getline(std::cin, pilihan);
 
@@ -168,7 +167,7 @@ void viewPutarPlayback(const ListPlayback& listPlayback, const ListArtis& listAr
             NodePlayback* selanjutnya = selanjutnyaPlayback(sedangDiputar);
 
             if (selanjutnya == nullptr) {
-                std::cerr << "Tidak ada musik selanjutnya, ini adalah musik terakhir" << std::endl;
+                std::cout << "\nINFO: Ini adalah musik terakhir, tidak ada musik selanjutnya." << std::endl;
             } else {
                 sedangDiputar = selanjutnya;
                 viewTampilkanMusikDiputar(sedangDiputar->musik, listArtis, listAlbum, listGenre, listPlaylist);
@@ -177,18 +176,19 @@ void viewPutarPlayback(const ListPlayback& listPlayback, const ListArtis& listAr
             NodePlayback* sebelumnya = sebelumnyaPlayback(sedangDiputar);
 
             if (sebelumnya == nullptr) {
-                std::cerr << "Tidak ada musik sebelumnya, ini adalah musik pertama" << std::endl;
+                std::cout << "\nINFO: Ini adalah musik pertama, tidak ada musik sebelumnya." << std::endl;
             } else {
                 sedangDiputar = sebelumnya;
                 viewTampilkanMusikDiputar(sedangDiputar->musik, listArtis, listAlbum, listGenre, listPlaylist);
             }
         } else {
-            std::cerr << "Pilihan tidak valid" << std::endl;
+            std::cerr << "\nERROR: Pilihan tidak valid." << std::endl;
         }
     }
 }
 
 void viewTampilkanMusikDiputar(Musik* musik, const ListArtis&, const ListAlbum&, const ListGenre&, const ListPlaylist&) {
-    std::cout << "Memutar musik:" << std::endl;
+    std::cout << "\n====== SEDANG DIPUTAR ======" << std::endl;
+
     tampilkanMusik(*musik);
 }

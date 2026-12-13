@@ -1,67 +1,108 @@
 #include <iostream>
 #include "list-musik.hpp"
 
-// I.S.: node adalah akar dari sebuah subtree musik (boleh nullptr)
-// F.S.: mengembalikan jumlah node pada subtree tersebut. Subtree tidak mengalami perubahan
-static unsigned int hitungNodeMusik(const NodeMusik* node) {
-    if (node == nullptr) {
+template <typename List, typename AmbilNilai>
+static void tampilkanFieldRelasi(const List &list, Musik *musik, const char *label, AmbilNilai ambilNilai)
+{
+    std::cout << label;
+
+    bool ada = false;
+    for (auto *node = list.first; node != nullptr; node = node->next)
+    {
+        for (NodeRelasiMusik *relasi = node->firstMusik; relasi != nullptr; relasi = relasi->next)
+        {
+            if (relasi->musik == musik)
+            {
+                if (ada)
+                {
+                    std::cout << ", ";
+                }
+
+                std::cout << ambilNilai(*node);
+                ada = true;
+                break;
+            }
+        }
+    }
+
+    if (!ada)
+    {
+        std::cout << "Belum terdaftar";
+    }
+
+    std::cout << std::endl;
+}
+
+static unsigned int hitungNodeMusik(const NodeMusik *node)
+{
+    if (node == nullptr)
+    {
         return 0;
     }
 
     return 1 + hitungNodeMusik(node->left) + hitungNodeMusik(node->right);
 }
 
-// I.S.: node adalah akar dari sebuah subtree musik (boleh nullptr). nomor berisi nomor urut musik yang akan ditampilkan berikutnya
-// F.S.: seluruh musik pada subtree ditampilkan terurut berdasarkan ID (inorder). nomor bertambah sebanyak jumlah musik yang ditampilkan. Subtree tidak mengalami perubahan
-static void tampilkanNodeMusik(NodeMusik* node, const ListArtis& listArtis, const ListAlbum& listAlbum, const ListGenre& listGenre, const ListPlaylist& listPlaylist, unsigned int& nomor) {
-    if (node == nullptr) {
+static void tampilkanNodeMusik(NodeMusik *node, const ListArtis &listArtis, const ListAlbum &listAlbum, const ListGenre &listGenre, const ListPlaylist &listPlaylist, unsigned int &nomor)
+{
+    if (node == nullptr)
+    {
         return;
     }
 
     tampilkanNodeMusik(node->left, listArtis, listAlbum, listGenre, listPlaylist, nomor);
 
-    std::cout << "----------------------------------" << std::endl;
+    std::cout << "----------------------------" << std::endl;
     std::cout << "Musik " << nomor << std::endl;
     tampilkanMusik(node->musik);
+    tampilkanFieldRelasi(listArtis, &node->musik, "Artis musik       : ", [](const NodeArtis &node)
+                         { return node.artis.nama; });
+    tampilkanFieldRelasi(listAlbum, &node->musik, "Album musik       : ", [](const NodeAlbum &node)
+                         { return node.album.nama; });
+    tampilkanFieldRelasi(listGenre, &node->musik, "Genre musik       : ", [](const NodeGenre &node)
+                         { return node.genre.nama; });
+    tampilkanFieldRelasi(listPlaylist, &node->musik, "Playlist musik    : ", [](const NodePlaylist &node)
+                         { return node.playlist.judul; });
     std::cout << std::endl;
-    tampilkanSemuaArtis(cariSemuaArtisMusik(listArtis, &node->musik));
-    std::cout << std::endl;
-    tampilkanSemuaAlbum(cariSemuaAlbumMusik(listAlbum, &node->musik));
-    std::cout << std::endl;
-    tampilkanSemuaGenre(cariSemuaGenreMusik(listGenre, &node->musik));
-    std::cout << std::endl;
-    tampilkanSemuaPlaylist(cariSemuaPlaylistMusik(listPlaylist, &node->musik));
-    std::cout << "----------------------------------" << std::endl;
 
     nomor++;
 
     tampilkanNodeMusik(node->right, listArtis, listAlbum, listGenre, listPlaylist, nomor);
 }
 
-ListMusik buatListMusik() {
+ListMusik buatListMusik()
+{
     ListMusik listMusik;
     listMusik.root = nullptr;
     return listMusik;
 }
 
-unsigned int hitungTotalMusik(const ListMusik& listMusik) {
+unsigned int hitungTotalMusik(const ListMusik &listMusik)
+{
     return hitungNodeMusik(listMusik.root);
 }
 
-bool kosongMusik(const ListMusik& listMusik) {
+bool kosongMusik(const ListMusik &listMusik)
+{
     return listMusik.root == nullptr;
 }
 
-Musik* cariMusik(const ListMusik& listMusik, const std::string& idMusikCari) {
-    NodeMusik* current = listMusik.root;
-    while (current != nullptr) {
-        if (idMusikCari == current->musik.id) {
+Musik *cariMusik(const ListMusik &listMusik, const std::string &idMusikCari)
+{
+    NodeMusik *current = listMusik.root;
+    while (current != nullptr)
+    {
+        if (idMusikCari == current->musik.id)
+        {
             return &current->musik;
         }
 
-        if (idMusikCari < current->musik.id) {
+        if (idMusikCari < current->musik.id)
+        {
             current = current->left;
-        } else {
+        }
+        else
+        {
             current = current->right;
         }
     }
@@ -69,54 +110,71 @@ Musik* cariMusik(const ListMusik& listMusik, const std::string& idMusikCari) {
     return nullptr;
 }
 
-void tambahMusik(ListMusik& listMusik, const Musik& musikBaru) {
-    if (cariMusik(listMusik, musikBaru.id) != nullptr) {
-        throw std::string("Sudah ada musik lain dengan ID yang sama");
+void tambahMusik(ListMusik &listMusik, const Musik &musikBaru)
+{
+    if (cariMusik(listMusik, musikBaru.id) != nullptr)
+    {
+        throw std::string("Sudah ada musik lain dengan ID yang sama.");
     }
 
-    NodeMusik* nodeMusikBaru = new NodeMusik;
+    NodeMusik *nodeMusikBaru = new NodeMusik;
     nodeMusikBaru->musik = musikBaru;
     nodeMusikBaru->left = nullptr;
     nodeMusikBaru->right = nullptr;
 
-    NodeMusik* parent = nullptr;
-    NodeMusik* current = listMusik.root;
+    NodeMusik *parent = nullptr;
+    NodeMusik *current = listMusik.root;
 
-    while (current != nullptr) {
+    while (current != nullptr)
+    {
         parent = current;
 
-        if (musikBaru.id < current->musik.id) {
+        if (musikBaru.id < current->musik.id)
+        {
             current = current->left;
-        } else {
+        }
+        else
+        {
             current = current->right;
         }
     }
 
-    if (parent == nullptr) {
+    if (parent == nullptr)
+    {
         listMusik.root = nodeMusikBaru;
-    } else if (musikBaru.id < parent->musik.id) {
+    }
+    else if (musikBaru.id < parent->musik.id)
+    {
         parent->left = nodeMusikBaru;
-    } else {
+    }
+    else
+    {
         parent->right = nodeMusikBaru;
     }
 }
 
-void hapusMusik(ListMusik& listMusik, ListArtis& listArtis, ListAlbum& listAlbum, ListGenre& listGenre, ListPlaylist& listPlaylist, const std::string& idMusikHapus) {
-    NodeMusik* current = listMusik.root;
-    NodeMusik* parent = nullptr;
+void hapusMusik(ListMusik &listMusik, ListArtis &listArtis, ListAlbum &listAlbum, ListGenre &listGenre, ListPlaylist &listPlaylist, const std::string &idMusikHapus)
+{
+    NodeMusik *current = listMusik.root;
+    NodeMusik *parent = nullptr;
 
-    while (current != nullptr && current->musik.id != idMusikHapus) {
+    while (current != nullptr && current->musik.id != idMusikHapus)
+    {
         parent = current;
 
-        if (idMusikHapus < current->musik.id) {
+        if (idMusikHapus < current->musik.id)
+        {
             current = current->left;
-        } else {
+        }
+        else
+        {
             current = current->right;
         }
     }
 
-    if (current == nullptr) {
-        throw std::string("Musik tidak ditemukan");
+    if (current == nullptr)
+    {
+        throw std::string("Musik tidak ditemukan.");
     }
 
     hapusSemuaArtisMusik(listArtis, &current->musik);
@@ -124,27 +182,29 @@ void hapusMusik(ListMusik& listMusik, ListArtis& listArtis, ListAlbum& listAlbum
     hapusSemuaGenreMusik(listGenre, &current->musik);
     hapusSemuaPlaylistMusik(listPlaylist, &current->musik);
 
-    // node pengganti current pada posisinya di dalam tree
-    NodeMusik* pengganti;
+    NodeMusik *pengganti;
 
-    if (current->left == nullptr) {
-        // tanpa anak atau hanya punya anak kanan
+    if (current->left == nullptr)
+    {
         pengganti = current->right;
-    } else if (current->right == nullptr) {
-        // hanya punya anak kiri
+    }
+    else if (current->right == nullptr)
+    {
         pengganti = current->left;
-    } else {
-        // punya dua anak: suksesor inorder (ID terkecil pada subtree kanan) dipindahkan sebagai node, bukan disalin isinya,
-        // supaya alamat data musik pada relasi artis, album, genre, dan playlist tidak berubah
-        NodeMusik* parentSuksesor = current;
-        NodeMusik* suksesor = current->right;
+    }
+    else
+    {
+        NodeMusik *parentSuksesor = current;
+        NodeMusik *suksesor = current->right;
 
-        while (suksesor->left != nullptr) {
+        while (suksesor->left != nullptr)
+        {
             parentSuksesor = suksesor;
             suksesor = suksesor->left;
         }
 
-        if (parentSuksesor != current) {
+        if (parentSuksesor != current)
+        {
             parentSuksesor->left = suksesor->right;
             suksesor->right = current->right;
         }
@@ -153,20 +213,29 @@ void hapusMusik(ListMusik& listMusik, ListArtis& listArtis, ListAlbum& listAlbum
         pengganti = suksesor;
     }
 
-    if (parent == nullptr) {
+    if (parent == nullptr)
+    {
         listMusik.root = pengganti;
-    } else if (parent->left == current) {
+    }
+    else if (parent->left == current)
+    {
         parent->left = pengganti;
-    } else {
+    }
+    else
+    {
         parent->right = pengganti;
     }
 
     delete current;
 }
 
-void tampilkanSemuaMusik(const ListMusik& listMusik, const ListArtis& listArtis, const ListAlbum& listAlbum, const ListGenre& listGenre, const ListPlaylist& listPlaylist) {
-    if (kosongMusik(listMusik)) {
-        std::cout << "Belum ada musik yang terdaftar" << std::endl;
+void tampilkanSemuaMusik(const ListMusik &listMusik, const ListArtis &listArtis, const ListAlbum &listAlbum, const ListGenre &listGenre, const ListPlaylist &listPlaylist)
+{
+    std::cout << std::endl;
+
+    if (kosongMusik(listMusik))
+    {
+        std::cout << "INFO: Belum ada musik yang terdaftar." << std::endl;
         return;
     }
 
