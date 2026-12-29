@@ -2,14 +2,13 @@
 
 SoundBranch adalah aplikasi manajemen musik dan playlist berbasis **C++17** yang berjalan di terminal. Aplikasi ini memungkinkan pengguna mengelola koleksi musik beserta artis, album, genre, dan playlist, lengkap dengan relasi antar-entitasnya.
 
-Project ini dibuat untuk memenuhi **Tugas Besar mata kuliah Struktur Data**.
-
 ## Fitur
 
 - **Kelola musik** — tambah, tampilkan, cari, ubah, dan hapus data musik. Data musik disimpan dalam **Binary Search Tree (BST)** berdasarkan ID.
 - **Kelola artis, album, genre, dan playlist** — CRUD lengkap untuk setiap entitas.
 - **Relasi musik** — hubungkan satu musik dengan banyak artis, album, genre, dan playlist (dan sebaliknya).
 - **Putar musik** — putar koleksi berdasarkan playlist, artis, album, atau genre, lalu navigasi ke musik sebelumnya/berikutnya.
+- **Riwayat pemutaran** — setiap musik yang mulai diputar dicatat ke dalam **Stack**, lalu dapat dilihat dari menu **5. Lihat riwayat pemutaran** di menu Putar musik.
 - **Penghapusan aman** — entitas yang masih memiliki relasi musik tidak dapat dihapus; menghapus musik otomatis membersihkan seluruh relasinya.
 - **Validasi input** — ID/judul wajib diisi, durasi dan tahun rilis harus berupa angka, serta data duplikat ditolak.
 
@@ -25,6 +24,7 @@ Project ini mengimplementasikan struktur data secara manual tanpa container STL.
 | `ListGenre` | Single linked list | `Genre`, `NodeRelasiMusik* firstMusik`, `next` | `nama` |
 | `ListPlaylist` | Single linked list | `Playlist`, `NodeRelasiMusik* firstMusik`, `next` | `judul` |
 | `ListPlayback` | Doubly linked list | `Musik*`, `prev`, `next` | — (sementara) |
+| `StackHistory` | Stack (linked list) | `std::string idMusik`, `next` | — (riwayat) |
 
 ### BST pada ListMusik
 
@@ -59,7 +59,20 @@ struct NodePlayback {
 
 Karena berupa doubly linked list, perpindahan ke musik sebelumnya dan berikutnya berjalan **O(1)**. List ini hanya berisi pointer ke data musik dan dihapus kembali setelah sesi pemutaran selesai; data musik aslinya tidak ikut terhapus.
 
-Operasi utama pada setiap ADT mengikuti pola yang sama: `buatListX`, `hitungTotalX`, `kosongX`, `cariX`, `tambahX`, `hapusX`, `tampilkanSemuaX`, serta `tambahXMusik`, `hapusXMusik`, `hapusSemuaXMusik`, dan `tampilkanSemuaXMusik` untuk relasinya.
+### Stack Riwayat Pemutaran
+
+Setiap kali sebuah musik mulai diputar (musik pertama, musik selanjutnya, atau musik sebelumnya), ID musik tersebut didorong ke `StackHistory`:
+
+```cpp
+struct NodeHistory {
+    std::string idMusik;
+    NodeHistory* next;
+};
+```
+
+`StackHistory` bekerja dengan prinsip **LIFO (Last In, First Out)** dan hanya menyimpan pointer `top`. Menu **5. Lihat riwayat pemutaran** mengambil riwayat terbaru dengan `popHistory`, lalu mencari ID tersebut di BST `ListMusik` untuk menampilkan data musiknya. Karena riwayat yang sudah dilihat di-pop dari stack, riwayat tersebut tidak ditampilkan lagi pada kesempatan berikutnya. Jika musik pada riwayat sudah dihapus dari koleksi, program tetap menampilkan ID musiknya beserta informasi bahwa musik sudah dihapus. Seluruh node riwayat dibersihkan saat program keluar.
+
+Operasi utama pada setiap ADT mengikuti pola yang sama: `buatListX`, `hitungTotalX`, `kosongX`, `cariX`, `tambahX`, `hapusX`, `tampilkanSemuaX`, serta `tambahXMusik`, `hapusXMusik`, `hapusSemuaXMusik`, dan `tampilkanSemuaXMusik` untuk relasinya. Khusus `StackHistory`, operasinya adalah `buatStackHistory`, `kosongHistory`, `pushHistory`, `popHistory`, dan `hapusSemuaHistory`.
 
 Kompleksitas operasi:
 - Pencarian musik pada BST: **O(h)**, rata-rata **O(log n)** dan terburuk **O(n)** karena BST tidak diseimbangkan otomatis (`h` = tinggi tree).
@@ -67,35 +80,41 @@ Kompleksitas operasi:
 - Menampilkan semua musik: **O(n)** (inorder).
 - Operasi pada linked list artis/album/genre/playlist: **O(n)** untuk pencarian dan penambahan.
 - Navigasi playback: **O(1)**.
+- Operasi stack riwayat (`push`, `pop`, `hapusSemuaHistory`): **O(1)** per elemen.
+- Menampilkan riwayat: **O(k·h)** untuk `k` riwayat yang ditampilkan, karena setiap ID dicari di BST.
 
 ## Struktur Project
 
 ```
 soundbranch/
 ├── CMakeLists.txt
-├── main.cpp                     # entry point + menu utama
-├── abstract-data-type/
-│   ├── __common__/
-│   │   └── node-relasi-musik.hpp
-│   ├── list-musik/              # BST musik
-│   ├── list-artis/              # linked list + relasi musik
-│   ├── list-album/
-│   ├── list-genre/
-│   ├── list-playlist/
-│   └── list-playback/           # doubly linked list untuk pemutaran
-├── entitas/                     # struct data: musik, artis, album, genre, playlist
-│   ├── musik/
-│   ├── artis/
-│   ├── album/
-│   ├── genre/
-│   └── playlist/
-└── view/                        # tampilan menu dan input/output terminal
-    ├── view-musik/
-    ├── view-artis/
-    ├── view-album/
-    ├── view-genre/
-    ├── view-playlist/
-    └── view-playback/
+├── README.md
+├── LICENSE
+└── src/
+    ├── main.cpp                     # entry point + menu utama
+    ├── abstract-data-type/
+    │   ├── __common__/
+    │   │   └── node-relasi-musik.hpp
+    │   ├── list-musik/              # BST musik
+    │   ├── list-artis/              # singly linked list + relasi musik
+    │   ├── list-album/
+    │   ├── list-genre/
+    │   ├── list-playlist/
+    │   ├── list-playback/           # doubly linked list untuk sesi pemutaran
+    │   └── stack-history/           # stack riwayat pemutaran
+    ├── entitas/                     # struct data: musik, artis, album, genre, playlist
+    │   ├── musik/
+    │   ├── artis/
+    │   ├── album/
+    │   ├── genre/
+    │   └── playlist/
+    └── view/                        # tampilan menu dan input/output terminal
+        ├── view-musik/
+        ├── view-artis/
+        ├── view-album/
+        ├── view-genre/
+        ├── view-playlist/
+        └── view-playback/
 ```
 
 Project memisahkan **entitas**, **abstract data type**, dan **view** agar setiap lapisan memiliki tanggung jawab yang jelas.
@@ -140,7 +159,7 @@ Saat program dijalankan, akan muncul menu utama:
 >
 ```
 
-Submenu kelola menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kecuali musik) tambah/hapus relasi musik. Menu **Putar musik** menyediakan pilihan memutar berdasarkan playlist, artis, album, atau genre, lalu opsi memutar musik selanjutnya/sebelumnya. Data musik ditampilkan dengan durasi dalam format `menit detik`.
+Submenu kelola menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kecuali musik) tambah/hapus relasi musik. Menu **Putar musik** menyediakan pilihan memutar berdasarkan playlist, artis, album, atau genre, opsi **5. Lihat riwayat pemutaran**, serta opsi memutar musik selanjutnya/sebelumnya saat musik sedang diputar. Data musik ditampilkan dengan durasi dalam format `menit detik`.
 
 ### Alur penggunaan yang disarankan
 
@@ -151,6 +170,7 @@ Submenu kelola menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kec
 5. Gunakan menu **Tambah relasi** untuk menghubungkan musik dengan artis, album, genre, atau playlist.
 6. Gunakan **Tampilkan semua musik** untuk melihat data musik terurut berdasarkan ID beserta seluruh relasinya.
 7. Gunakan **Putar musik** untuk memutar koleksi berdasarkan playlist, artis, album, atau genre.
+8. Gunakan **5. Lihat riwayat pemutaran** pada menu Putar musik untuk melihat riwayat musik yang pernah diputar, mulai dari yang terbaru.
 
 ### Model Data
 
@@ -169,6 +189,7 @@ Submenu kelola menyediakan opsi tambah, tampilkan, cari, update, hapus, dan (kec
 - BST musik tidak diseimbangkan otomatis, sehingga performa terburuk dapat menjadi **O(n)** jika ID dimasukkan dalam urutan yang sudah terurut.
 - Artis, album, genre, atau playlist yang masih memiliki relasi musik tidak dapat dihapus. Hapus relasinya terlebih dahulu.
 - Menghapus artis tidak otomatis menghapus album yang mereferensikannya, jadi hapus album terkait lebih dulu.
+- Riwayat pemutaran hanya menyimpan ID musik di stack. Melihat riwayat akan mengeluarkan (pop) riwayat tersebut dari stack, dan seluruh riwayat hilang saat program ditutup.
 
 ## Lisensi
 
