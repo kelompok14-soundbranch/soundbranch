@@ -1,6 +1,156 @@
 #include <iostream>
 #include "list-musik.hpp"
 
+void tampilkanMusikInorder(NodeMusik *node, unsigned int &nomor, const ListArtis &listArtis, const ListAlbum &listAlbum, const ListGenre &listGenre, const ListPlaylist &listPlaylist) {
+    if (node == nullptr)
+    {
+        return;
+    }
+
+    tampilkanMusikInorder(node->left, nomor, listArtis, listAlbum, listGenre, listPlaylist);
+
+    std::cout << "----------------------------" << std::endl;
+    std::cout << "Musik " << nomor << std::endl;
+    tampilkanMusik(node->musik);
+
+    bool ada = false;
+    std::cout << "Artis musik       : ";
+    NodeArtis *currentArtis = listArtis.first;
+    while (currentArtis != nullptr)
+    {
+        NodeRelasiMusik *currentRelasi = currentArtis->firstMusik;
+        while (currentRelasi != nullptr)
+        {
+            if (currentRelasi->musik == &node->musik)
+            {
+                if (ada)
+                {
+                    std::cout << ", ";
+                }
+
+                std::cout << currentArtis->artis.nama;
+                ada = true;
+                break;
+            }
+
+            currentRelasi = currentRelasi->next;
+        }
+
+        currentArtis = currentArtis->next;
+    }
+
+    if (!ada)
+    {
+        std::cout << "Belum terdaftar";
+    }
+
+    std::cout << std::endl;
+
+    ada = false;
+    std::cout << "Album musik       : ";
+    NodeAlbum *currentAlbum = listAlbum.first;
+    while (currentAlbum != nullptr)
+    {
+        NodeRelasiMusik *currentRelasi = currentAlbum->firstMusik;
+        while (currentRelasi != nullptr)
+        {
+            if (currentRelasi->musik == &node->musik)
+            {
+                if (ada)
+                {
+                    std::cout << ", ";
+                }
+
+                std::cout << currentAlbum->album.nama;
+                ada = true;
+                break;
+            }
+
+            currentRelasi = currentRelasi->next;
+        }
+
+        currentAlbum = currentAlbum->next;
+    }
+
+    if (!ada)
+    {
+        std::cout << "Belum terdaftar";
+    }
+
+    std::cout << std::endl;
+
+    ada = false;
+    std::cout << "Genre musik       : ";
+    NodeGenre *currentGenre = listGenre.first;
+    while (currentGenre != nullptr)
+    {
+        NodeRelasiMusik *currentRelasi = currentGenre->firstMusik;
+        while (currentRelasi != nullptr)
+        {
+            if (currentRelasi->musik == &node->musik)
+            {
+                if (ada)
+                {
+                    std::cout << ", ";
+                }
+
+                std::cout << currentGenre->genre.nama;
+                ada = true;
+                break;
+            }
+
+            currentRelasi = currentRelasi->next;
+        }
+
+        currentGenre = currentGenre->next;
+    }
+
+    if (!ada)
+    {
+        std::cout << "Belum terdaftar";
+    }
+
+    std::cout << std::endl;
+
+    ada = false;
+    std::cout << "Playlist musik    : ";
+    NodePlaylist *currentPlaylist = listPlaylist.first;
+    while (currentPlaylist != nullptr)
+    {
+        NodeRelasiMusik *currentRelasi = currentPlaylist->firstMusik;
+        while (currentRelasi != nullptr)
+        {
+            if (currentRelasi->musik == &node->musik)
+            {
+                if (ada)
+                {
+                    std::cout << ", ";
+                }
+
+                std::cout << currentPlaylist->playlist.judul;
+                ada = true;
+                break;
+            }
+
+            currentRelasi = currentRelasi->next;
+        }
+
+        currentPlaylist = currentPlaylist->next;
+    }
+
+    if (!ada)
+    {
+        std::cout << "Belum terdaftar";
+    }
+
+    std::cout << std::endl;
+    std::cout << std::endl;
+
+    nomor++;
+
+    tampilkanMusikInorder(node->right, nomor, listArtis, listAlbum, listGenre, listPlaylist);
+}
+
 ListMusik buatListMusik()
 {
     ListMusik listMusik;
@@ -181,168 +331,6 @@ void tampilkanSemuaMusik(const ListMusik &listMusik, const ListArtis &listArtis,
         return;
     }
 
-    NodeMusik *current = listMusik.root;
-    while (current->left != nullptr)
-    {
-        current = current->left;
-    }
-
     unsigned int nomor = 1;
-    while (current != nullptr)
-    {
-        std::cout << "----------------------------" << std::endl;
-        std::cout << "Musik " << nomor << std::endl;
-        tampilkanMusik(current->musik);
-
-        bool ada = false;
-        std::cout << "Artis musik       : ";
-        NodeArtis *currentArtis = listArtis.first;
-        while (currentArtis != nullptr)
-        {
-            NodeRelasiMusik *currentRelasi = currentArtis->firstMusik;
-            while (currentRelasi != nullptr)
-            {
-                if (currentRelasi->musik == &current->musik)
-                {
-                    if (ada)
-                    {
-                        std::cout << ", ";
-                    }
-
-                    std::cout << currentArtis->artis.nama;
-                    ada = true;
-                    break;
-                }
-
-                currentRelasi = currentRelasi->next;
-            }
-
-            currentArtis = currentArtis->next;
-        }
-
-        if (!ada)
-        {
-            std::cout << "Belum terdaftar";
-        }
-
-        std::cout << std::endl;
-
-        ada = false;
-        std::cout << "Album musik       : ";
-        NodeAlbum *currentAlbum = listAlbum.first;
-        while (currentAlbum != nullptr)
-        {
-            NodeRelasiMusik *currentRelasi = currentAlbum->firstMusik;
-            while (currentRelasi != nullptr)
-            {
-                if (currentRelasi->musik == &current->musik)
-                {
-                    if (ada)
-                    {
-                        std::cout << ", ";
-                    }
-
-                    std::cout << currentAlbum->album.nama;
-                    ada = true;
-                    break;
-                }
-
-                currentRelasi = currentRelasi->next;
-            }
-
-            currentAlbum = currentAlbum->next;
-        }
-
-        if (!ada)
-        {
-            std::cout << "Belum terdaftar";
-        }
-
-        std::cout << std::endl;
-
-        ada = false;
-        std::cout << "Genre musik       : ";
-        NodeGenre *currentGenre = listGenre.first;
-        while (currentGenre != nullptr)
-        {
-            NodeRelasiMusik *currentRelasi = currentGenre->firstMusik;
-            while (currentRelasi != nullptr)
-            {
-                if (currentRelasi->musik == &current->musik)
-                {
-                    if (ada)
-                    {
-                        std::cout << ", ";
-                    }
-
-                    std::cout << currentGenre->genre.nama;
-                    ada = true;
-                    break;
-                }
-
-                currentRelasi = currentRelasi->next;
-            }
-
-            currentGenre = currentGenre->next;
-        }
-
-        if (!ada)
-        {
-            std::cout << "Belum terdaftar";
-        }
-
-        std::cout << std::endl;
-
-        ada = false;
-        std::cout << "Playlist musik    : ";
-        NodePlaylist *currentPlaylist = listPlaylist.first;
-        while (currentPlaylist != nullptr)
-        {
-            NodeRelasiMusik *currentRelasi = currentPlaylist->firstMusik;
-            while (currentRelasi != nullptr)
-            {
-                if (currentRelasi->musik == &current->musik)
-                {
-                    if (ada)
-                    {
-                        std::cout << ", ";
-                    }
-
-                    std::cout << currentPlaylist->playlist.judul;
-                    ada = true;
-                    break;
-                }
-
-                currentRelasi = currentRelasi->next;
-            }
-
-            currentPlaylist = currentPlaylist->next;
-        }
-
-        if (!ada)
-        {
-            std::cout << "Belum terdaftar";
-        }
-
-        std::cout << std::endl;
-        std::cout << std::endl;
-
-        NodeMusik *suksesor = nullptr;
-        NodeMusik *telusur = listMusik.root;
-        while (telusur != nullptr)
-        {
-            if (current->musik.id < telusur->musik.id)
-            {
-                suksesor = telusur;
-                telusur = telusur->left;
-            }
-            else
-            {
-                telusur = telusur->right;
-            }
-        }
-
-        current = suksesor;
-        nomor++;
-    }
+    tampilkanMusikInorder(listMusik.root, nomor, listArtis, listAlbum, listGenre, listPlaylist);
 }
