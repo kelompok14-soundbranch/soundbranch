@@ -26,7 +26,7 @@ ListPlayback buatListPlayback();
 // mengembalikan true jika listPlayback kosong, atau false jika listPlayback memiliki minimal satu musik
 bool kosongPlayback(const ListPlayback& listPlayback);
 
-// I.S.: listPlayback mungkin kosong atau sudah berisi sejumlah musik. Pointer musik menunjuk ke musik yang valid
+// I.S.: listPlayback mungkin kosong atau sudah berisi sejumlah musik. Pointer musik mungkin nullptr atau menunjuk ke musik yang valid
 // F.S.: jika pointer musik adalah nullptr, listPlayback tidak berubah. Jika tidak, musik ditambahkan pada bagian akhir listPlayback dan hubungan prev dan next antar-node tetap terjaga
 void tambahPlayback(ListPlayback& listPlayback, Musik* const musik);
 

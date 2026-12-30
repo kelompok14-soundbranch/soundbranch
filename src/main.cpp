@@ -50,7 +50,7 @@ int main()
         }
         else if (pilihan == "2")
         {
-            viewMenuKelolaArtis(listArtis, listMusik);
+            viewMenuKelolaArtis(listArtis, listAlbum, listMusik);
         }
         else if (pilihan == "3")
         {

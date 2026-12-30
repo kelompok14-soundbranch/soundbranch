@@ -3,7 +3,7 @@
 
 #include "view-artis.hpp"
 
-void viewMenuKelolaArtis(ListArtis& listArtis, const ListMusik& listMusik) {
+void viewMenuKelolaArtis(ListArtis& listArtis, const ListAlbum& listAlbum, const ListMusik& listMusik) {
     std::string pilihan;
 
     while (true) {
@@ -35,7 +35,7 @@ void viewMenuKelolaArtis(ListArtis& listArtis, const ListMusik& listMusik) {
         } else if (pilihan == "4") {
             viewUpdateArtis(listArtis);
         } else if (pilihan == "5") {
-            viewHapusArtis(listArtis);
+            viewHapusArtis(listArtis, listAlbum);
         } else if (pilihan == "6") {
             viewTambahRelasiArtisMusik(listArtis, listMusik);
         } else if (pilihan == "7") {
@@ -138,7 +138,7 @@ void viewUpdateArtis(ListArtis& listArtis) {
     std::cout << "\n\nINFO: Artis berhasil diupdate." << std::endl;
 }
 
-void viewHapusArtis(ListArtis& listArtis) {
+void viewHapusArtis(ListArtis& listArtis, const ListAlbum& listAlbum) {
     std::cout << "\n======= HAPUS ARTIS ========" << std::endl;
 
     std::string idArtisHapus;
@@ -149,7 +149,7 @@ void viewHapusArtis(ListArtis& listArtis) {
     std::cout << std::endl;
 
     try {
-        hapusArtis(listArtis, idArtisHapus);
+        hapusArtis(listArtis, listAlbum, idArtisHapus);
         std::cout << "\nINFO: Artis berhasil dihapus." << std::endl;
     } catch (const std::string& pesanError) {
         std::cerr << "\nERROR: " << pesanError << std::endl;

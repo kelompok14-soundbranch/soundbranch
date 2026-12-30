@@ -229,6 +229,11 @@ ListAlbum cariSemuaAlbumMusik(const ListAlbum &listAlbum, Musik *const musik)
 
 void tambahAlbumMusik(ListAlbum &listAlbum, const std::string &idAlbum, Musik *const musik)
 {
+    if (musik == nullptr)
+    {
+        throw std::string("Musik tidak valid.");
+    }
+
     NodeAlbum *currentAlbum = listAlbum.first;
     while (currentAlbum != nullptr && currentAlbum->album.id != idAlbum)
     {
@@ -274,6 +279,11 @@ void tambahAlbumMusik(ListAlbum &listAlbum, const std::string &idAlbum, Musik *c
 
 void hapusAlbumMusik(ListAlbum &listAlbum, const std::string &idAlbum, Musik *const musik)
 {
+    if (musik == nullptr)
+    {
+        throw std::string("Musik tidak valid.");
+    }
+
     NodeAlbum *currentAlbum = listAlbum.first;
     while (currentAlbum != nullptr && currentAlbum->album.id != idAlbum)
     {

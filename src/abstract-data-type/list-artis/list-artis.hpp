@@ -5,6 +5,7 @@
 
 #include "../../entitas/artis/artis.hpp"
 #include "../__common__/node-relasi-musik.hpp"
+#include "../list-album/list-album.hpp"
 
 struct NodeArtis {
     Artis artis;
@@ -23,19 +24,19 @@ ListArtis buatListArtis();
 // mengembalikan total seluruh artis yang terdapat dalam listArtis
 unsigned int hitungTotalArtis(const ListArtis& listArtis);
 
-// mengembalikan true jika listArtis kosong, atau false jika listArtis sudah berisi sejumlah artis
+// mengembalikan true jika listArtis kosong, atau false jika listArtis memiliki minimal satu artis
 bool kosongArtis(const ListArtis& listArtis);
 
-// mengembalikan pointer ke artis dengan ID idArtisCari dalam listArtis, atau nullptr jika idArtisCari tidak valid
+// mengembalikan pointer ke artis dengan ID sesuai idArtisCari dalam listArtis, atau nullptr jika artis tidak ditemukan
 Artis* cariArtis(const ListArtis& listArtis, const std::string& idArtisCari);
 
 // I.S.: listArtis mungkin kosong atau sudah berisi sejumlah artis. artisBaru adalah artis yang valid
-// F.S.: jika artis dengan ID yang sama sudah terdaftar, listArtis tidak berubah. Jika belum terdaftar, data artisBaru ditambahkan pada bagian akhir listArtis
+// F.S.: jika artis dengan ID yang sama sudah terdaftar, listArtis tidak berubah dan fungsi melempar pesan error. Jika belum terdaftar, data artisBaru ditambahkan pada bagian akhir listArtis
 void tambahArtis(ListArtis& listArtis, const Artis& artisBaru);
 
-// I.S.: listArtis sudah berisi sejumlah artis. idArtisHapus mungkin valid atau tidak valid
-// F.S.: jika artis tidak ditemukan atau masih memiliki relasi musik, listArtis tidak berubah. Jika artis ditemukan dan tidak memiliki relasi musik, artis dihapus
-void hapusArtis(ListArtis& listArtis, const std::string& idArtisHapus);
+// I.S.: listArtis dan listAlbum mungkin kosong atau sudah berisi sejumlah data. idArtisHapus mungkin valid atau tidak valid
+// F.S.: jika artis tidak ditemukan, masih memiliki relasi musik, atau masih menjadi artis pada minimal satu album di listAlbum, listArtis tidak berubah dan fungsi melempar pesan error. Jika tidak, artis dihapus dari listArtis
+void hapusArtis(ListArtis& listArtis, const ListAlbum& listAlbum, const std::string& idArtisHapus);
 
 // I.S.: listArtis mungkin kosong atau sudah berisi sejumlah artis
 // F.S.: jika listArtis kosong, ditampilkan pesan bahwa belum ada artis yang terdaftar. Jika tidak kosong, seluruh artis beserta daftar musik yang terhubung pada setiap artis ditampilkan. listArtis tidak mengalami perubahan
@@ -49,23 +50,23 @@ unsigned int hitungTotalArtisMusik(const ListArtis& listArtis, const std::string
 // mengembalikan true jika artis dengan ID sesuai idArtis tidak ditemukan atau artis tidak memiliki relasi musik, atau false jika artis memiliki minimal satu relasi musik
 bool kosongArtisMusik(const ListArtis& listArtis, const std::string& idArtis);
 
-// mengembalikan list artis yang memiliki relasi dengan data musik yang ditunjuk oleh pointer musik, atau list artis kosong jika pointer musik tidak valid atau tidak ditemukan relasi yang sesuai
+// mengembalikan list artis yang memiliki relasi dengan data musik yang ditunjuk oleh pointer musik, atau list artis kosong jika pointer musik nullptr atau tidak ditemukan relasi yang sesuai
 ListArtis cariSemuaArtisMusik(const ListArtis& listArtis, Musik* const musik);
 
-// I.S.: listArtis mungkin kosong atau sudah memiliki artis dan relasi musik. Pointer musik mungkin nullptr atau menunjuk pada data musik yang valid
-// F.S.: jika pointer musik tidak valid atau artis tidak ditemukan atau musik sudah terdaftar pada artis tersebut, listArtis tidak berubah. Jika tidak, relasi baru ditambahkan pada bagian akhir daftar relasi musik dari artis dengan ID sesuai idArtis
+// I.S.: listArtis mungkin kosong atau sudah memiliki artis dan relasi musik. idArtis mungkin valid atau tidak valid. Pointer musik mungkin nullptr atau menunjuk pada data musik yang valid
+// F.S.: jika pointer musik nullptr, artis tidak ditemukan, atau musik sudah terdaftar pada artis tersebut, listArtis tidak berubah dan fungsi melempar pesan error. Jika tidak, relasi baru ditambahkan pada bagian akhir daftar relasi musik dari artis dengan ID sesuai idArtis
 void tambahArtisMusik(ListArtis& listArtis, const std::string& idArtis, Musik* const musik);
 
-// I.S.: listArtis mungkin kosong atau sudah memiliki artis dan relasi musik. Pointer musik mungkin nullptr atau menunjuk pada data musik yang valid
-// F.S.: jika pointer musik tidak valid, artis tidak ditemukan, atau musik tidak terdaftar pada artis tersebut, struktur ListArtis tidak berubah. Jika relasi ditemukan, node relasi musik dihapus dan hubungan antar-node relasi tetap terjaga
+// I.S.: listArtis mungkin kosong atau sudah memiliki artis dan relasi musik. idArtis mungkin valid atau tidak valid. Pointer musik mungkin nullptr atau menunjuk pada data musik yang valid
+// F.S.: jika pointer musik nullptr, artis tidak ditemukan, atau musik tidak terdaftar pada artis tersebut, listArtis tidak berubah dan fungsi melempar pesan error. Jika relasi ditemukan, node relasi musik dihapus dan hubungan antar-node relasi tetap terjaga
 void hapusArtisMusik(ListArtis& listArtis, const std::string& idArtis, Musik* const musik);
 
-// I.S. listArtis sudah memiliki artis dan relasi musik. Pointer musik menunjuk ke musik yang valid
-// F.S. musik yang ditunjuk pointer musik tidak lagi memiliki artis dalam listArtis
+// I.S.: listArtis mungkin kosong atau sudah memiliki artis dan relasi musik. Pointer musik menunjuk ke musik yang valid
+// F.S.: seluruh relasi musik yang ditunjuk pointer musik pada listArtis dihapus, sehingga musik tersebut tidak lagi memiliki artis mana pun dalam listArtis
 void hapusSemuaArtisMusik(ListArtis& listArtis, Musik* const musik);
 
-// I.S.: listArtis mungkin kosong atau sudah memiliki artis dan relasi musik
-// F.S.: jika artis tidak ditemukan, ditampilkan pesan bahwa artis tidak ditemukan. Jika artis belum memiliki musik, ditampilkan pesan bahwa artis belum memiliki musik. Jika artis memiliki relasi musik, seluruh judul musik yang terhubung dengan artis tersebut ditampilkan. listArtis tidak mengalami perubahan
+// I.S.: listArtis mungkin kosong atau sudah memiliki artis dan relasi musik. idArtis mungkin valid atau tidak valid
+// F.S.: jika artis tidak ditemukan, ditampilkan pesan bahwa artis tidak ditemukan. Jika artis belum memiliki musik, ditampilkan pesan bahwa artis belum memiliki musik. Jika artis memiliki relasi musik, seluruh data musik yang terhubung dengan artis tersebut ditampilkan. listArtis tidak mengalami perubahan
 void tampilkanSemuaArtisMusik(const ListArtis& listArtis, const std::string& idArtis);
 
 #endif

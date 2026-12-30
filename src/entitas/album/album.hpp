@@ -13,7 +13,7 @@ struct Album {
     Artis* artis;
 };
 
-// I.S.: terdefinisi album valid
+// I.S.: terdefinisi album valid dan album.artis menunjuk ke artis yang valid
 // F.S.: ditampilkan seluruh data album. album tidak mengalami perubahan
 void tampilkanAlbum(const Album& album);
 

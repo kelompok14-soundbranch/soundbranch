@@ -228,6 +228,11 @@ ListGenre cariSemuaGenreMusik(const ListGenre &listGenre, Musik *const musik)
 
 void tambahGenreMusik(ListGenre &listGenre, const std::string &namaGenre, Musik *const musik)
 {
+    if (musik == nullptr)
+    {
+        throw std::string("Musik tidak valid.");
+    }
+
     NodeGenre *currentGenre = listGenre.first;
     while (currentGenre != nullptr && currentGenre->genre.nama != namaGenre)
     {
@@ -273,6 +278,11 @@ void tambahGenreMusik(ListGenre &listGenre, const std::string &namaGenre, Musik 
 
 void hapusGenreMusik(ListGenre &listGenre, const std::string &namaGenre, Musik *const musik)
 {
+    if (musik == nullptr)
+    {
+        throw std::string("Musik tidak valid.");
+    }
+
     NodeGenre *currentGenre = listGenre.first;
     while (currentGenre != nullptr && currentGenre->genre.nama != namaGenre)
     {

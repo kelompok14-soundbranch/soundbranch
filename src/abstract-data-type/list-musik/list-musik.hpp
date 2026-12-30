@@ -36,9 +36,8 @@ Musik* cariMusik(const ListMusik& listMusik, const std::string& idMusikCari);
 // F.S.: jika musik dengan ID yang sama sudah terdaftar, listMusik tidak berubah dan fungsi melempar pesan error. Jika belum terdaftar, data musikBaru ditambahkan sebagai daun pada posisi yang sesuai dengan urutan ID di dalam tree
 void tambahMusik(ListMusik& listMusik, const Musik& musikBaru);
 
-// I.S.: listMusik mungkin kosong atau sudah berisi sejumlah musik.
-// F.S.: jika musik ditemukan, seluruh relasinya pada list artis, album, genre, dan playlist ikut dihapus sebelum node musik dihapus. Properti BST tetap terjaga, dan alamat data musik lain tidak berubah sehingga relasi musik lain tetap valid.
-// Jika musik tidak ditemukan, fungsi melempar pesan error dan seluruh list tetap tidak berubah.
+// I.S.: listMusik, listArtis, listAlbum, listGenre, dan listPlaylist mungkin kosong atau sudah berisi sejumlah data. idMusikHapus mungkin valid atau tidak valid
+// F.S.: jika musik tidak ditemukan, fungsi melempar pesan error dan seluruh list tidak berubah. Jika musik ditemukan, seluruh relasinya pada list artis, album, genre, dan playlist ikut dihapus sebelum node musik dihapus. Properti BST tetap terjaga, dan alamat data musik lain tidak berubah sehingga relasi musik lain tetap valid
 void hapusMusik(ListMusik& listMusik, ListArtis& listArtis, ListAlbum& listAlbum, ListGenre& listGenre, ListPlaylist& listPlaylist, const std::string& idMusikHapus);
 
 // I.S.: listMusik mungkin kosong atau sudah berisi sejumlah musik

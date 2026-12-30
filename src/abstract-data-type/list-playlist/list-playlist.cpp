@@ -27,12 +27,12 @@ bool kosongPlaylist(const ListPlaylist &listPlaylist)
     return listPlaylist.first == nullptr;
 }
 
-Playlist *cariPlaylist(const ListPlaylist &listPlaylist, const std::string &namaPlaylistCari)
+Playlist *cariPlaylist(const ListPlaylist &listPlaylist, const std::string &judulPlaylistCari)
 {
     NodePlaylist *current = listPlaylist.first;
     while (current != nullptr)
     {
-        if (current->playlist.judul == namaPlaylistCari)
+        if (current->playlist.judul == judulPlaylistCari)
         {
             return &current->playlist;
         }
@@ -71,11 +71,11 @@ void tambahPlaylist(ListPlaylist &listPlaylist, const Playlist &playlistBaru)
     }
 }
 
-void hapusPlaylist(ListPlaylist &listPlaylist, const std::string &namaPlaylistHapus)
+void hapusPlaylist(ListPlaylist &listPlaylist, const std::string &judulPlaylistHapus)
 {
     NodePlaylist *current = listPlaylist.first;
     NodePlaylist *previous = nullptr;
-    while (current != nullptr && current->playlist.judul != namaPlaylistHapus)
+    while (current != nullptr && current->playlist.judul != judulPlaylistHapus)
     {
         previous = current;
         current = current->next;
@@ -134,10 +134,10 @@ void tampilkanSemuaPlaylist(const ListPlaylist &listPlaylist)
     }
 }
 
-unsigned int hitungTotalPlaylistMusik(const ListPlaylist &listPlaylist, const std::string &namaPlaylist)
+unsigned int hitungTotalPlaylistMusik(const ListPlaylist &listPlaylist, const std::string &judulPlaylist)
 {
     NodePlaylist *currentPlaylist = listPlaylist.first;
-    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist)
+    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != judulPlaylist)
     {
         currentPlaylist = currentPlaylist->next;
     }
@@ -158,10 +158,10 @@ unsigned int hitungTotalPlaylistMusik(const ListPlaylist &listPlaylist, const st
     return total;
 }
 
-bool kosongPlaylistMusik(const ListPlaylist &listPlaylist, const std::string &namaPlaylist)
+bool kosongPlaylistMusik(const ListPlaylist &listPlaylist, const std::string &judulPlaylist)
 {
     NodePlaylist *current = listPlaylist.first;
-    while (current != nullptr && current->playlist.judul != namaPlaylist)
+    while (current != nullptr && current->playlist.judul != judulPlaylist)
     {
         current = current->next;
     }
@@ -226,10 +226,15 @@ ListPlaylist cariSemuaPlaylistMusik(const ListPlaylist &listPlaylist, Musik *con
     return hasil;
 }
 
-void tambahPlaylistMusik(ListPlaylist &listPlaylist, const std::string &namaPlaylist, Musik *const musik)
+void tambahPlaylistMusik(ListPlaylist &listPlaylist, const std::string &judulPlaylist, Musik *const musik)
 {
+    if (musik == nullptr)
+    {
+        throw std::string("Musik tidak valid.");
+    }
+
     NodePlaylist *currentPlaylist = listPlaylist.first;
-    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist)
+    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != judulPlaylist)
     {
         currentPlaylist = currentPlaylist->next;
     }
@@ -271,10 +276,15 @@ void tambahPlaylistMusik(ListPlaylist &listPlaylist, const std::string &namaPlay
     }
 }
 
-void hapusPlaylistMusik(ListPlaylist &listPlaylist, const std::string &namaPlaylist, Musik *const musik)
+void hapusPlaylistMusik(ListPlaylist &listPlaylist, const std::string &judulPlaylist, Musik *const musik)
 {
+    if (musik == nullptr)
+    {
+        throw std::string("Musik tidak valid.");
+    }
+
     NodePlaylist *currentPlaylist = listPlaylist.first;
-    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist)
+    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != judulPlaylist)
     {
         currentPlaylist = currentPlaylist->next;
     }
@@ -347,10 +357,10 @@ void hapusSemuaPlaylistMusik(ListPlaylist &listPlaylist, Musik *const musik)
     }
 }
 
-void tampilkanSemuaPlaylistMusik(const ListPlaylist &listPlaylist, const std::string &namaPlaylist)
+void tampilkanSemuaPlaylistMusik(const ListPlaylist &listPlaylist, const std::string &judulPlaylist)
 {
     NodePlaylist *currentPlaylist = listPlaylist.first;
-    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != namaPlaylist)
+    while (currentPlaylist != nullptr && currentPlaylist->playlist.judul != judulPlaylist)
     {
         currentPlaylist = currentPlaylist->next;
     }

@@ -71,7 +71,7 @@ void tambahArtis(ListArtis &listArtis, const Artis &artisBaru)
     }
 }
 
-void hapusArtis(ListArtis &listArtis, const std::string &idArtisHapus)
+void hapusArtis(ListArtis &listArtis, const ListAlbum &listAlbum, const std::string &idArtisHapus)
 {
     NodeArtis *current = listArtis.first;
     NodeArtis *previous = nullptr;
@@ -90,6 +90,17 @@ void hapusArtis(ListArtis &listArtis, const std::string &idArtisHapus)
     if (current->firstMusik != nullptr)
     {
         throw std::string("Artis tidak dapat dihapus karena masih memiliki relasi musik.");
+    }
+
+    NodeAlbum *currentAlbum = listAlbum.first;
+    while (currentAlbum != nullptr)
+    {
+        if (currentAlbum->album.artis == &current->artis)
+        {
+            throw std::string("Artis tidak dapat dihapus karena masih menjadi artis pada album.");
+        }
+
+        currentAlbum = currentAlbum->next;
     }
 
     if (previous == nullptr)
@@ -229,6 +240,11 @@ ListArtis cariSemuaArtisMusik(const ListArtis &listArtis, Musik *const musik)
 
 void tambahArtisMusik(ListArtis &listArtis, const std::string &idArtis, Musik *const musik)
 {
+    if (musik == nullptr)
+    {
+        throw std::string("Musik tidak valid.");
+    }
+
     NodeArtis *currentArtis = listArtis.first;
     while (currentArtis != nullptr && currentArtis->artis.id != idArtis)
     {
@@ -274,6 +290,11 @@ void tambahArtisMusik(ListArtis &listArtis, const std::string &idArtis, Musik *c
 
 void hapusArtisMusik(ListArtis &listArtis, const std::string &idArtis, Musik *const musik)
 {
+    if (musik == nullptr)
+    {
+        throw std::string("Musik tidak valid.");
+    }
+
     NodeArtis *currentArtis = listArtis.first;
     while (currentArtis != nullptr && currentArtis->artis.id != idArtis)
     {
